@@ -199,7 +199,7 @@ deckLinks.forEach((link, index) => link.addEventListener('click', (event) => {
 document.querySelector('#screen-prev').addEventListener('click', () => showScreen(activeScreen - 1));
 document.querySelector('#screen-next').addEventListener('click', () => showScreen(activeScreen + 1));
 document.addEventListener('keydown', (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('button, a, input, textarea, select, summary, dialog')) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, dialog')) return;
   if (event.key === 'ArrowRight') { event.preventDefault(); showScreen(activeScreen + 1); }
   if (event.key === 'ArrowLeft') { event.preventDefault(); showScreen(activeScreen - 1); }
 });
