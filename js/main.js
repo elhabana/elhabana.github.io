@@ -108,7 +108,63 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-const projectTiles = [...document.querySelectorAll('.project-tile')];
+// Trabajos: salen de trabajos.json. Las entradas con «pendiente» (sin validar por Habana) no se muestran; se quita el campo al validarlas.
+const worksGrid = document.querySelector('#trabajos');
+const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+const projectTiles = [];
+function workTile(work) {
+  const tile = document.createElement('article');
+  tile.className = 'project-tile';
+  tile.id = work.id;
+  tile.tabIndex = 0;
+  tile.setAttribute('aria-label', `${work.titulo}: ver descripción y enlaces`);
+  const image = document.createElement('img');
+  Object.assign(image, { src: work.imagen, alt: '', width: work.ancho, height: work.alto, loading: window.matchMedia('(min-width: 701px)').matches ? 'eager' : 'lazy', decoding: 'async' });
+  const info = document.createElement('div');
+  info.className = 'tile-info';
+  const label = document.createElement('span');
+  label.className = 'small-label';
+  label.textContent = work.etiqueta;
+  const title = document.createElement('h3');
+  title.textContent = work.titulo;
+  const text = document.createElement('p');
+  text.textContent = work.descripcion;
+  info.append(label, title, text);
+  if (work.pendiente) {
+    const note = document.createElement('p');
+    note.className = 'work-pending';
+    note.textContent = `Pendiente: ${work.pendiente}`;
+    info.append(note);
+  }
+  const links = document.createElement('div');
+  links.className = 'tile-links';
+  (work.enlaces || []).forEach((item) => {
+    const link = document.createElement('a');
+    link.href = item.url;
+    link.textContent = `${item.texto} ↗`;
+    if (item.video) {
+      link.dataset.video = item.video;
+      link.dataset.title = `${work.titulo} — ${item.texto.toLowerCase()}`;
+    }
+    links.append(link);
+  });
+  if (links.childElementCount) info.append(links);
+  tile.append(image, info);
+  return tile;
+}
+async function loadWorks() {
+  try {
+    const response = await fetch('trabajos.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error(response.status);
+    const works = (await response.json()).filter((work) => !work.pendiente); // Habana (20-12-2026): lo que no ha validado no sale nunca, ni en local
+    projectTiles.push(...works.map(workTile));
+    worksGrid.replaceChildren(...projectTiles);
+    projectTiles.forEach((tile) => revealObserver?.observe(tile));
+    if (projectTiles.some((tile) => tile.id === decodeURIComponent(window.location.hash.slice(1)))) routeHash();
+  } catch {
+    worksGrid.innerHTML = '<p class="works-note">No se han podido cargar los trabajos. Puedes verlos en <a href="https://www.therookies.co/u/elhabana">The Rookies ↗</a>.</p>';
+  }
+}
 function openTile(tile) {
   projectTiles.forEach((item) => item.classList.toggle('is-open', item === tile));
 }
@@ -122,16 +178,15 @@ function activateTile(tile) {
   openTile(tile);
   history.replaceState(null, '', `#${tile.id}`);
 }
-projectTiles.forEach((tile) => {
-  tile.addEventListener('click', (event) => {
-    if (event.target.closest('a')) return;
-    activateTile(tile);
-  });
-  tile.addEventListener('keydown', (event) => {
-    if (event.target !== tile || !['Enter', ' '].includes(event.key)) return;
-    event.preventDefault();
-    activateTile(tile);
-  });
+worksGrid.addEventListener('click', (event) => {
+  const tile = event.target.closest('.project-tile');
+  if (!tile || event.target.closest('a')) return;
+  activateTile(tile);
+});
+worksGrid.addEventListener('keydown', (event) => {
+  if (!event.target.classList.contains('project-tile') || !['Enter', ' '].includes(event.key)) return;
+  event.preventDefault();
+  activateTile(event.target);
 });
 document.addEventListener('pointerdown', (event) => {
   if (!event.target.closest('.project-tile')) projectTiles.forEach((tile) => tile.classList.remove('is-open'));
@@ -296,32 +351,32 @@ document.addEventListener('pointerdown', () => { lastInputWasPointer = true; }, 
 document.addEventListener('keydown', () => { lastInputWasPointer = false; }, true);
 
 // Los gameplays se abren en un diálogo; la demo reel está integrada en la página.
-document.querySelectorAll('[data-video]').forEach((link) => {
-  link.addEventListener('click', (event) => {
-    if (typeof dialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    videoTrigger = link;
-    videoOpenedByPointer = lastInputWasPointer;
-    const tile = link.closest('.project-tile');
-    document.querySelector('#video-title').textContent = tile?.querySelector('h3')?.textContent || link.dataset.title;
-    const original = document.querySelector('#video-original');
-    original.href = link.href;
-    original.textContent = link.href.includes('vimeo.com') ? 'Vimeo ↗' : 'YouTube ↗';
-    const projectLinks = tile ? [...tile.querySelectorAll('.tile-links a:not([data-video])')] : [];
-    document.querySelector('#video-project-links').replaceChildren(...projectLinks.map((item) => {
-      const copy = item.cloneNode(true);
-      copy.removeAttribute('id');
-      return copy;
-    }));
-    const iframe = document.createElement('iframe');
-    iframe.src = link.dataset.video;
-    iframe.title = link.dataset.title;
-    iframe.allow = 'fullscreen; picture-in-picture; encrypted-media';
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    container.replaceChildren(iframe);
-    dialog.showModal();
-  });
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('[data-video]');
+  if (!link) return;
+  if (typeof dialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  videoTrigger = link;
+  videoOpenedByPointer = lastInputWasPointer;
+  const tile = link.closest('.project-tile');
+  document.querySelector('#video-title').textContent = tile?.querySelector('h3')?.textContent || link.dataset.title;
+  const original = document.querySelector('#video-original');
+  original.href = link.href;
+  original.textContent = link.href.includes('vimeo.com') ? 'Vimeo ↗' : 'YouTube ↗';
+  const projectLinks = tile ? [...tile.querySelectorAll('.tile-links a:not([data-video])')] : [];
+  document.querySelector('#video-project-links').replaceChildren(...projectLinks.map((item) => {
+    const copy = item.cloneNode(true);
+    copy.removeAttribute('id');
+    return copy;
+  }));
+  const iframe = document.createElement('iframe');
+  iframe.src = link.dataset.video;
+  iframe.title = link.dataset.title;
+  iframe.allow = 'fullscreen; picture-in-picture; encrypted-media';
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  container.replaceChildren(iframe);
+  dialog.showModal();
 });
 // Cierre con animación de salida (sin ella si el movimiento está reducido).
 function closeVideo() {
@@ -354,21 +409,22 @@ dialog.addEventListener('close', () => {
 });
 
 // Aparición única al entrar en pantalla. El contenido nunca se oculta esperando a JS.
+let revealObserver;
 if ('IntersectionObserver' in window) {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const surfaces = document.querySelectorAll('.about-reel, .skill-card, .project-tile, .contact-section');
-  const revealObserver = new IntersectionObserver((entries) => {
+  const surfaces = document.querySelectorAll('.about-reel, .skill-card, .contact-section');
+  revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       if (!motionPreference.matches) entry.target.classList.add('scroll-enter');
       revealObserver.unobserve(entry.target);
     });
   }, { threshold: 0.08 });
-  surfaces.forEach((surface) => {
-    surface.addEventListener('animationend', () => surface.classList.remove('scroll-enter'), { once: true });
-    revealObserver.observe(surface);
-  });
+  // Las tarjetas de trabajos se observan al cargarlas (loadWorks).
+  document.addEventListener('animationend', (event) => event.target.classList.remove('scroll-enter'));
+  surfaces.forEach((surface) => revealObserver.observe(surface));
 }
+loadWorks();
 
 // Inicio: respuesta al cursor con un máximo de una actualización por fotograma.
 const immersiveHero = document.querySelector('#inicio');
@@ -418,6 +474,8 @@ effectsDesktop.addEventListener('change', () => setHeroEffects(desktopEffectsReq
 heroPointer.addEventListener('change', resetHeroLight);
 document.addEventListener('visibilitychange', () => { if (document.hidden) resetHeroLight(); });
 greetButton.hidden = false;
+// El chip del chat hace lo mismo que el botón del gato: la gente no veía «Saludar» (Habana, 20-12-2026).
+document.querySelector('#chat-greet')?.addEventListener('click', () => greetButton.click());
 greetButton.addEventListener('click', () => {
   playChat(true);
   window.clearTimeout(greetingTimer);
@@ -613,3 +671,46 @@ if ('IntersectionObserver' in window) {
   }, { threshold: .55 });
   screens.forEach((screen) => screenEffectsObserver.observe(screen));
 }
+
+// Pídeme un trabajo: envía solo los campos del formulario como JSON. El servidor responde 201 {ok:true} o {error}.
+const orderForm = document.querySelector('#pedido-form');
+const orderStatus = document.querySelector('#pedido-estado');
+const orderButton = document.querySelector('#pedido-enviar');
+const orderText = document.querySelector('#pedido-descripcion');
+const orderCount = document.querySelector('#pedido-cuenta');
+const ORDER_URL = 'https://studioos-usuarios.habanaparner.workers.dev/pedidos';
+orderText.addEventListener('input', () => {
+  orderCount.textContent = `${orderText.value.length} / 2000`;
+  orderText.setCustomValidity('');
+});
+function showOrderStatus(message, kind) {
+  orderStatus.textContent = message;
+  orderStatus.dataset.kind = kind;
+  orderStatus.focus({ preventScroll: true });
+  orderStatus.scrollIntoView({ block: 'nearest' });
+}
+orderForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  // trim: un texto de 20 espacios no es una descripción.
+  orderText.setCustomValidity(orderText.value.trim().length < 20 ? 'Cuéntame un poco más: al menos 20 caracteres.' : '');
+  if (!orderForm.reportValidity()) return;
+  const data = Object.fromEntries(['nombre', 'contacto', 'tipo', 'descripcion', 'presupuesto', 'web'].map((name) => [name, orderForm.elements[name].value.trim()]));
+  orderButton.disabled = true;
+  orderStatus.dataset.kind = 'sending';
+  orderStatus.textContent = 'Enviando…';
+  try {
+    const response = await fetch(ORDER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(15000) });
+    const reply = await response.json().catch(() => ({}));
+    if (response.status === 201 && reply.ok) {
+      orderForm.reset();
+      orderCount.textContent = '0 / 2000';
+      showOrderStatus('¡Recibido! Te respondo lo antes posible.', 'ok');
+    } else {
+      showOrderStatus(typeof reply.error === 'string' && reply.error ? reply.error : `No se ha podido enviar (error ${response.status}). Inténtalo de nuevo en un rato.`, 'error');
+    }
+  } catch {
+    showOrderStatus('Ahora mismo no llega el pedido: puede que el servicio aún no esté activo o que falle la conexión. Inténtalo más tarde o escríbeme desde Contacto.', 'error');
+  } finally {
+    orderButton.disabled = false;
+  }
+});

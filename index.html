@@ -18,17 +18,18 @@
   <meta property="og:image:alt" content="Habana, game developer y creative coder: el gato del portfolio con gorra y sudadera sobre una ciudad en blanco y negro.">
   <meta name="twitter:card" content="summary_large_image">
   <title>Cristian Habana</title>
-  <link rel="icon" type="image/webp" href="assets/identity/habana.webp">
-  <link rel="stylesheet" href="css/styles.css?v=20261105-1400">
-  <script src="js/main.js?v=20261105-1400" defer></script>
+  <link rel="icon" type="image/webp" href="assets/identity/habana.webp?v=20261220-1955">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-1945">
+  <script src="js/main.js?v=20261220-1945" defer></script>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js/+esm" } }</script>
-  <script type="module" src="js/hero-3d.js?v=20261020-0206"></script>
+  <!-- La escena 3D (Three.js) solo en PC: en móvil el gato se ve a 112 px y bloqueaba la carga más de 1 s. -->
+  <script type="module">if (matchMedia('(min-width: 701px)').matches) import('./js/hero-3d.js?v=20261020-0206');</script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <a class="corner-brand" href="#inicio" aria-label="Cristian Rivero Llácer, Habana, inicio"><img src="assets/identity/habana.webp" alt="" width="38" height="38"><span><strong>Cristian Rivero Llácer</strong><small>Habana / elhabana</small></span></a>
+  <a class="corner-brand" href="#inicio" aria-label="Cristian Rivero Llácer, Habana, inicio"><img src="assets/identity/habana.webp?v=20261220-1955" alt="" width="38" height="38"><span><strong>Cristian Rivero Llácer</strong><small>Habana / elhabana</small></span></a>
   <div class="top-controls">
-    <div class="screen-count" aria-hidden="true"><span id="current-screen">01</span><span> / 04</span></div>
+    <div class="screen-count" aria-hidden="true"><span id="current-screen">01</span><span> / 05</span></div>
     <button type="button" class="hero-effects-toggle" id="hero-effects-toggle" aria-pressed="false" hidden>Activar efectos</button>
   </div>
   <div class="site-atmosphere" aria-hidden="true"><span class="hero-mote"></span><span class="hero-mote"></span><span class="hero-mote"></span><span class="hero-mote"></span><span class="hero-mote"></span><span class="hero-mote"></span></div>
@@ -41,16 +42,16 @@
         <div class="chat-panel" aria-label="Mensajes del avatar">
           <div class="chat-heading"><span class="chat-avatar">X_X</span><div><strong>El gato de Habana</strong><small><span class="status-dot"></span> EN LÍNEA</small></div></div>
           <ol class="chat-messages" id="avatar-chat" aria-live="polite" aria-relevant="additions"></ol>
-          <div class="chat-compose"><span class="chat-prompt">¿A dónde vamos?</span><span class="avatar-greeting" id="avatar-greeting" role="status" aria-live="polite"></span><a href="#proyectos">Ver proyectos <span aria-hidden="true">↗</span></a></div>
+          <div class="chat-compose"><button type="button" class="chat-chip chat-chip-greet" id="chat-greet"><span aria-hidden="true">👋</span> Saluda al gato</button><span class="avatar-greeting" id="avatar-greeting" role="status" aria-live="polite"></span><a class="chat-chip" href="#proyectos">Ver proyectos <span aria-hidden="true">↗</span></a></div>
         </div>
-        <div class="hero-footnote"><span class="status-dot"></span> AHORA DESARROLLANDO <a href="#un-credibles">UN-CREDIBLES ↗</a></div>
+        <div class="hero-footnote"><span class="status-dot"></span> AHORA DESARROLLANDO <a href="#un-credibles">UN-CREDIBLES ↗</a><a class="hero-order" href="#encargo">PÍDEME UN TRABAJO ↗</a></div>
       </div>
       <div class="avatar-stage" role="group" aria-label="Avatar de Habana: un gato urbano con gorra, sudadera y zapatillas">
         <div class="avatar-orbit avatar-orbit-one" aria-hidden="true"></div><div class="avatar-orbit avatar-orbit-two" aria-hidden="true"></div>
         <span class="stage-label stage-label-top">ELHABANA / PLAYER 01</span>
         <button type="button" class="avatar-greet" id="avatar-greet" aria-label="Saludar al gato" hidden><span aria-hidden="true">✦</span><span class="greet-label">Saludar</span></button>
         <button type="button" class="avatar-sound" id="avatar-sound" aria-pressed="false" aria-label="Silenciar el sonido del chat" title="Silenciar sonido" hidden><svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6M22 9l-6 6"/></svg></button>
-        <div class="avatar-images"><img draggable="false" class="avatar-frame is-visible" src="assets/identity/avatar-neutral.webp" alt="" width="1254" height="1254" fetchpriority="high"><img draggable="false" class="avatar-frame" src="assets/identity/avatar-talk.webp" alt="" width="1254" height="1254" decoding="async"></div>
+        <div class="avatar-images"><img draggable="false" class="avatar-frame is-visible" src="assets/identity/avatar-neutral.webp" srcset="assets/identity/avatar-neutral-400.webp 400w, assets/identity/avatar-neutral.webp 1254w" sizes="(max-width: 700px) 112px, 50vw" alt="" width="1254" height="1254" fetchpriority="high"><img draggable="false" class="avatar-frame" src="assets/identity/avatar-talk.webp" srcset="assets/identity/avatar-talk-400.webp 400w, assets/identity/avatar-talk.webp 1254w" sizes="(max-width: 700px) 112px, 50vw" alt="" width="1254" height="1254" decoding="async"></div>
         <span class="stage-label stage-label-bottom">UNITY <span>·</span> C# <span>·</span> GAMEPLAY</span>
       </div>
       <div class="hero-index" aria-hidden="true"><span>EXPLORA POR PANTALLAS</span><span>→</span></div>
@@ -69,7 +70,7 @@
         <p class="about-lead">Soy desarrollador de videojuegos. Me gusta convertir una mecánica en una experiencia que apetece repetir.</p>
         <p>Trabajo desde la lógica de juego y los sistemas hasta la presentación visual de cada experiencia.</p>
         <div class="about-identity">
-          <img src="assets/identity/habana.webp" alt="Retrato de Cristian Rivero Llácer" width="58" height="58" loading="lazy">
+          <img src="assets/identity/habana.webp?v=20261220-1955" alt="Retrato de Cristian Rivero Llácer" width="58" height="58" loading="lazy">
           <div><span>DETRÁS DE HABANA</span><h3>Cristian Rivero Llácer <small>«Habana»</small></h3><p>Valencia, España</p></div>
           <button type="button" class="education-toggle" id="education-toggle" aria-label="Formación: desplegar o contraer estudios" aria-expanded="false" aria-controls="profile-education" title="Ver formación" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
@@ -112,37 +113,36 @@
     </section>
     <section class="section-shell projects-section" id="proyectos" aria-labelledby="projects-title">
       <h2 id="projects-title" class="visually-hidden">Proyectos</h2>
-      <article class="development-card" id="un-credibles" aria-labelledby="development-title"><div class="development-mark" aria-hidden="true">U/C</div><div class="development-copy"><p><span class="status-dot"></span> EN DESARROLLO</p><h3 id="development-title">Un-Credibles</h3><span>Un party multijugador de superhéroes para hasta cuatro jugadores, con minijuegos competitivos.</span></div><span class="development-index" aria-hidden="true">PROYECTO EN CURSO</span><div class="projects-genie" aria-hidden="true"><img draggable="false" src="assets/identity/gato-skate.webp" alt="" width="1080" height="1080" loading="lazy"></div></article>
-      <div class="thumbnail-grid">
-        <article class="project-tile" id="roller-hunter" data-project="roller-hunter" tabindex="0" aria-label="Roller Hunter: ver descripción y enlaces">
-          <img src="assets/projects/roller-hunter.webp" alt="" width="1000" height="750" loading="lazy">
-          <div class="tile-info"><span class="small-label">SHOOTER ROGUELIKE</span><h3>Roller Hunter</h3><p>Patinaje y combate en tercera persona, con hordas y progresión roguelike.</p><div class="tile-links"><a href="https://www.youtube.com/watch?v=5AoCKrsbO0U" data-video="https://www.youtube-nocookie.com/embed/5AoCKrsbO0U" data-title="Roller Hunter — gameplay">Gameplay ↗</a><a href="https://github.com/elhabana/RollerHunter_REPO">Código ↗</a><a href="https://www.therookies.co/projects/100977">Proyecto ↗</a></div></div>
-        </article>
-        <article class="project-tile" id="fps-online" data-project="fps-online" tabindex="0" aria-label="FPS Online: ver descripción y enlaces">
-          <img src="assets/projects/fps-online.webp" alt="" width="1000" height="750" loading="lazy">
-          <div class="tile-info"><span class="small-label">MULTIJUGADOR</span><h3>FPS Online</h3><p>Prototipo de combate online con sincronización de jugadores y disparos hitscan.</p><div class="tile-links"><a href="https://www.youtube.com/watch?v=CwL49L6E-d4" data-video="https://www.youtube-nocookie.com/embed/CwL49L6E-d4" data-title="FPS Online — gameplay">Gameplay ↗</a><a href="https://github.com/elhabana/FPSONLINE_REPO">Código ↗</a><a href="https://www.therookies.co/projects/96706">Proyecto ↗</a></div></div>
-        </article>
-        <article class="project-tile" id="finger-run" data-project="finger-run" tabindex="0" aria-label="Finger Run: ver descripción y enlaces">
-          <img src="assets/projects/finger-run.webp" alt="" width="1000" height="750" loading="lazy">
-          <div class="tile-info"><span class="small-label">ARCADE 2D</span><h3>Finger Run</h3><p>Un endless runner para esquivar, sobrevivir y superar tu última marca.</p><div class="tile-links"><a href="https://vimeo.com/1165044149" data-video="https://player.vimeo.com/video/1165044149" data-title="Finger Run — gameplay">Gameplay ↗</a><a href="https://github.com/elhabana/FINGERRUN_REPO">Código ↗</a><a href="https://www.therookies.co/projects/95465">Proyecto ↗</a></div></div>
-        </article>
-        <article class="project-tile" id="creacion-visual" data-project="creacion-visual" tabindex="0" aria-label="Un ático con historia: ver descripción y enlace">
-          <img src="assets/projects/attic.webp" alt="" width="1000" height="750" loading="lazy">
-          <div class="tile-info"><span class="small-label">ENTORNO 3D</span><h3>Un ático con historia</h3><p>Iluminación cálida, composición y materiales para crear una atmósfera acogedora y envejecida.</p><div class="tile-links"><a href="https://www.therookies.co/projects/98989">Ver proyecto ↗</a></div></div>
-        </article>
-        <article class="project-tile" id="animacion-2d" data-project="animacion-2d" tabindex="0" aria-label="Animación en plano 2D: ver descripción y enlace">
-          <img src="assets/projects/animation.webp" alt="" width="1000" height="750" loading="lazy">
-          <div class="tile-info"><span class="small-label">ANIMACIÓN 2D</span><h3>Animación en plano 2D</h3><p>Assets de Photoshop con rigging e IK dentro de Unity.</p><div class="tile-links"><a href="https://www.therookies.co/projects/94204">Ver proyecto ↗</a></div></div>
-        </article>
-        <article class="project-tile" id="paintover" data-project="paintover" tabindex="0" aria-label="Del 3D al paintover: ver descripción y enlace">
-          <img src="assets/projects/paintover.webp" alt="" width="1000" height="750" loading="lazy">
-          <div class="tile-info"><span class="small-label">BLENDER · PHOTOSHOP</span><h3>Del 3D al paintover</h3><p>Modelado y composición en Blender, refinados después con pintura digital.</p><div class="tile-links"><a href="https://www.therookies.co/projects/92294">Ver proyecto ↗</a></div></div>
-        </article>
+      <article class="development-card" id="un-credibles" aria-labelledby="development-title"><div class="development-mark" aria-hidden="true">U/C</div><div class="development-copy"><p><span class="status-dot"></span> EN DESARROLLO</p><h3 id="development-title">Un-Credibles</h3><span>Un party multijugador de superhéroes para hasta cuatro jugadores, con minijuegos competitivos.</span></div><span class="development-index" aria-hidden="true">PROYECTO EN CURSO</span><div class="projects-genie" aria-hidden="true"><img draggable="false" src="assets/identity/gato-skate.webp" alt="" width="360" height="360" loading="lazy"></div></article>
+      <!-- Las tarjetas salen de trabajos.json: para añadir un trabajo, añade una entrada allí. -->
+      <div class="thumbnail-grid" id="trabajos"></div>
+      <noscript><p class="works-note">Activa JavaScript para ver los trabajos, o míralos en <a href="https://www.therookies.co/u/elhabana">The Rookies ↗</a>.</p></noscript>
+    </section>
+    <section class="section-shell order-section" id="encargo" aria-labelledby="order-title">
+      <div class="contact-intro">
+        <p class="eyebrow">04 / PÍDEME UN TRABAJO</p>
+        <h2 id="order-title">Cuéntame tu<br><em>proyecto.</em></h2>
+        <p class="contact-lead">Vídeo, 3D, web o un juego: dime qué necesitas y te respondo.</p>
       </div>
+      <form class="contact-console order-form" id="pedido-form" method="post" aria-labelledby="order-form-title">
+        <div class="contact-console-head"><span><i class="status-dot"></i> NUEVO ENCARGO</span><span>PEDIDOS / HABANA</span></div>
+        <h3 id="order-form-title">Pídeme un trabajo</h3>
+        <div class="order-fields">
+          <p class="order-field"><label for="pedido-nombre">Nombre</label><input id="pedido-nombre" name="nombre" type="text" autocomplete="name" required maxlength="100"></p>
+          <p class="order-field"><label for="pedido-contacto">Cómo te contesto <small>(email, Discord…)</small></label><input id="pedido-contacto" name="contacto" type="text" autocomplete="email" required maxlength="200"></p>
+          <p class="order-field"><label for="pedido-tipo">Tipo de trabajo</label><select id="pedido-tipo" name="tipo" required><option value="" selected disabled>Elige uno</option><option value="video">Vídeo</option><option value="3d">3D</option><option value="web">Web</option><option value="juego">Juego</option><option value="otro">Otro</option></select></p>
+          <p class="order-field"><label for="pedido-presupuesto">Presupuesto <small>(opcional)</small></label><input id="pedido-presupuesto" name="presupuesto" type="text" maxlength="100" placeholder="Ej.: 300 €"></p>
+          <p class="order-field order-field-wide"><label for="pedido-descripcion">¿Qué necesitas?</label><textarea id="pedido-descripcion" name="descripcion" rows="4" required minlength="20" maxlength="2000" aria-describedby="pedido-ayuda"></textarea><small class="order-hint" id="pedido-ayuda">Entre 20 y 2000 caracteres. <span id="pedido-cuenta">0 / 2000</span></small></p>
+          <div class="order-trap" aria-hidden="true"><label for="pedido-web">No rellenes este campo</label><input id="pedido-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <p class="order-privacy">Solo uso estos datos para responderte.</p>
+        <div class="contact-console-foot"><button type="submit" class="contact-primary" id="pedido-enviar"><span>Enviar pedido</span><span aria-hidden="true">↗</span></button><p class="order-status" id="pedido-estado" role="status" tabindex="-1"></p></div>
+        <noscript><p class="order-status">El formulario necesita JavaScript. Mientras tanto, escríbeme desde <a href="#contacto">Contacto</a>.</p></noscript>
+      </form>
     </section>
     <section class="section-shell contact-section" id="contacto" aria-labelledby="contact-title">
       <div class="contact-intro">
-        <p class="eyebrow">04 / SIGUIENTE MISIÓN</p>
+        <p class="eyebrow">05 / SIGUIENTE MISIÓN</p>
         <h2 id="contact-title">Lo siguiente<br>lo hacemos <em>juntos.</em></h2>
         <p class="contact-lead">Elige cómo quieres empezar la conversación.</p>
       </div>
@@ -155,12 +155,12 @@
           <button type="button" class="contact-choice" data-contact-choice data-contact-url="mailto:habanaparner@gmail.com" data-contact-label="Escríbeme un email" data-reply="Si buscas a alguien para código, prototipos o creación visual, me encantará conocer el proyecto." aria-pressed="false"><span>02</span><strong>Quiero colaborar</strong><span aria-hidden="true">↗</span></button>
           <button type="button" class="contact-choice" data-contact-choice data-contact-url="https://discord.gg/9k8ZbG4w9F" data-contact-label="Entrar en mi Discord" data-reply="Si te apetece saludar o charlar sobre juegos y creación, pásate por mi comunidad de Discord. ¡Nos vemos allí!" aria-pressed="false"><span>03</span><strong>Solo quiero saludar</strong><span aria-hidden="true">↗</span></button>
         </div>
-        <div class="contact-response" aria-live="polite"><span class="contact-response-avatar contact-expressions" aria-hidden="true"><img draggable="false" class="is-active" src="assets/identity/gato-idea.webp" alt="" width="1080" height="1080" decoding="async"><img draggable="false" src="assets/identity/gato-colaborar.webp" alt="" width="1080" height="1080" decoding="async"><img draggable="false" src="assets/identity/gato-saludar.webp" alt="" width="1080" height="1080" decoding="async"></span><p id="contact-reply">Cuéntame qué estás creando y en qué punto estás. Me interesan el gameplay, los sistemas y los retos multijugador.</p></div>
+        <div class="contact-response" aria-live="polite"><span class="contact-response-avatar contact-expressions" aria-hidden="true"><img draggable="false" class="is-active" src="assets/identity/gato-idea.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img draggable="false" src="assets/identity/gato-colaborar.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img draggable="false" src="assets/identity/gato-saludar.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><p id="contact-reply">Cuéntame qué estás creando y en qué punto estás. Me interesan el gameplay, los sistemas y los retos multijugador.</p></div>
         <div class="contact-console-foot"><a class="contact-primary" id="contact-primary" href="https://www.linkedin.com/in/cristianhabana/" target="_blank" rel="noopener noreferrer"><span id="contact-primary-label">Hablemos por LinkedIn</span><span aria-hidden="true">↗</span></a><div class="contact-other-links"><a href="https://github.com/elhabana" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.therookies.co/u/elhabana" target="_blank" rel="noopener noreferrer">The Rookies ↗</a></div></div>
       </div>
     </section>
   </main>
-  <nav class="deck-nav" aria-label="Pantallas del portfolio"><a href="#inicio" aria-current="page"><span>01</span> Inicio</a><a href="#sobre-mi"><span>02</span> Sobre mí</a><a href="#proyectos"><span>03</span> Proyectos</a><a href="#contacto"><span>04</span> Contacto</a></nav>
+  <nav class="deck-nav" aria-label="Pantallas del portfolio"><a href="#inicio" aria-current="page"><span>01</span> Inicio</a><a href="#sobre-mi"><span>02</span> Sobre mí</a><a href="#proyectos"><span>03</span> Proyectos</a><a href="#encargo"><span>04</span> Encargo</a><a href="#contacto"><span>05</span> Contacto</a></nav>
   <div class="deck-arrows"><button type="button" id="screen-prev" aria-label="Pantalla anterior">←</button><button type="button" id="screen-next" aria-label="Pantalla siguiente">→</button></div>
   <dialog id="video-dialog" aria-labelledby="video-title"><div class="dialog-header"><p class="dialog-title"><span class="dialog-eyebrow"><span class="status-dot"></span> GAMEPLAY ·</span> <span id="video-title">Gameplay</span></p><button type="button" class="close-dialog" aria-label="Cerrar vídeo"><span aria-hidden="true">×</span></button></div><div id="video-container"></div><p class="dialog-links"><span id="video-project-links"></span><a id="video-original" href="https://www.therookies.co/u/elhabana">Ver en su plataforma ↗</a></p></dialog>
 </body>

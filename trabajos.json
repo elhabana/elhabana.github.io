@@ -1,0 +1,125 @@
+[
+  {
+    "id": "roller-hunter",
+    "titulo": "Roller Hunter",
+    "tipo": "juego",
+    "etiqueta": "Shooter roguelike",
+    "imagen": "assets/projects/roller-hunter.webp",
+    "ancho": 800,
+    "alto": 600,
+    "descripcion": "Patinaje y combate en tercera persona, con hordas y progresión roguelike.",
+    "enlaces": [
+      {
+        "texto": "Gameplay",
+        "url": "https://www.youtube.com/watch?v=5AoCKrsbO0U",
+        "video": "https://www.youtube-nocookie.com/embed/5AoCKrsbO0U"
+      },
+      {
+        "texto": "Código",
+        "url": "https://github.com/elhabana/RollerHunter_REPO"
+      },
+      {
+        "texto": "Proyecto",
+        "url": "https://www.therookies.co/projects/100977"
+      }
+    ]
+  },
+  {
+    "id": "fps-online",
+    "titulo": "FPS Online",
+    "tipo": "juego",
+    "etiqueta": "Multijugador",
+    "imagen": "assets/projects/fps-online.webp",
+    "ancho": 450,
+    "alto": 338,
+    "descripcion": "Prototipo de combate online con sincronización de jugadores y disparos hitscan.",
+    "enlaces": [
+      {
+        "texto": "Gameplay",
+        "url": "https://www.youtube.com/watch?v=CwL49L6E-d4",
+        "video": "https://www.youtube-nocookie.com/embed/CwL49L6E-d4"
+      },
+      {
+        "texto": "Código",
+        "url": "https://github.com/elhabana/FPSONLINE_REPO"
+      },
+      {
+        "texto": "Proyecto",
+        "url": "https://www.therookies.co/projects/96706"
+      }
+    ]
+  },
+  {
+    "id": "finger-run",
+    "titulo": "Finger Run",
+    "tipo": "juego",
+    "etiqueta": "Arcade 2D",
+    "imagen": "assets/projects/finger-run.webp",
+    "ancho": 800,
+    "alto": 600,
+    "descripcion": "Un endless runner para esquivar, sobrevivir y superar tu última marca.",
+    "enlaces": [
+      {
+        "texto": "Gameplay",
+        "url": "https://vimeo.com/1165044149",
+        "video": "https://player.vimeo.com/video/1165044149"
+      },
+      {
+        "texto": "Código",
+        "url": "https://github.com/elhabana/FINGERRUN_REPO"
+      },
+      {
+        "texto": "Proyecto",
+        "url": "https://www.therookies.co/projects/95465"
+      }
+    ]
+  },
+  {
+    "id": "creacion-visual",
+    "titulo": "Un ático con historia",
+    "tipo": "3d",
+    "etiqueta": "Entorno 3D",
+    "imagen": "assets/projects/attic.webp",
+    "ancho": 450,
+    "alto": 338,
+    "descripcion": "Iluminación cálida, composición y materiales para crear una atmósfera acogedora y envejecida.",
+    "enlaces": [
+      {
+        "texto": "Ver proyecto",
+        "url": "https://www.therookies.co/projects/98989"
+      }
+    ]
+  },
+  {
+    "id": "animacion-2d",
+    "titulo": "Animación en plano 2D",
+    "tipo": "video",
+    "etiqueta": "Animación 2D",
+    "imagen": "assets/projects/animation.webp",
+    "ancho": 800,
+    "alto": 600,
+    "descripcion": "Assets de Photoshop con rigging e IK dentro de Unity.",
+    "enlaces": [
+      {
+        "texto": "Ver proyecto",
+        "url": "https://www.therookies.co/projects/94204"
+      }
+    ]
+  },
+  {
+    "id": "paintover",
+    "titulo": "Del 3D al paintover",
+    "tipo": "3d",
+    "etiqueta": "Blender · Photoshop",
+    "imagen": "assets/projects/paintover.webp",
+    "ancho": 800,
+    "alto": 600,
+    "descripcion": "Modelado y composición en Blender, refinados después con pintura digital.",
+    "enlaces": [
+      {
+        "texto": "Ver proyecto",
+        "url": "https://www.therookies.co/projects/92294"
+      }
+    ]
+  }
+]
