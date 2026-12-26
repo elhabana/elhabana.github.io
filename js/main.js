@@ -350,6 +350,20 @@ let lastInputWasPointer = false;
 document.addEventListener('pointerdown', () => { lastInputWasPointer = true; }, true);
 document.addEventListener('keydown', () => { lastInputWasPointer = false; }, true);
 
+// La demo reel carga YouTube solo al pulsarla (son unos 700 KB); sin JavaScript, la portada enlaza al vídeo.
+document.querySelector('.reel-play').addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const iframe = document.createElement('iframe');
+  iframe.src = 'https://www.youtube-nocookie.com/embed/BUiMXoATEhk?autoplay=1';
+  iframe.title = 'Habana — Demo reel';
+  iframe.allow = 'autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  event.currentTarget.replaceWith(iframe);
+  iframe.focus();
+});
+
 // Los gameplays se abren en un diálogo; la demo reel está integrada en la página.
 document.addEventListener('click', (event) => {
   const link = event.target.closest('[data-video]');
