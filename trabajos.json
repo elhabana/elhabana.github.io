@@ -75,6 +75,22 @@
     ]
   },
   {
+    "id": "batpad",
+    "titulo": "BatPad",
+    "tipo": "web",
+    "etiqueta": "Mando móvil · Web",
+    "imagen": "assets/projects/batpad.webp",
+    "ancho": 900,
+    "alto": 675,
+    "descripcion": "Con Fausto Piquioni: escaneas un QR y tu móvil es el mando.",
+    "enlaces": [
+      {
+        "texto": "Ver proyecto",
+        "url": "https://www.therookies.co/projects/107811"
+      }
+    ]
+  },
+  {
     "id": "creacion-visual",
     "titulo": "Un ático con historia",
     "tipo": "3d",
@@ -119,6 +135,22 @@
       {
         "texto": "Ver proyecto",
         "url": "https://www.therookies.co/projects/92294"
+      }
+    ]
+  },
+  {
+    "id": "poses-3d",
+    "titulo": "Poses y animación 3D",
+    "tipo": "3d",
+    "etiqueta": "Animación · Blender",
+    "imagen": "assets/projects/poses-3d.webp",
+    "ancho": 900,
+    "alto": 675,
+    "descripcion": "Poses y ciclos de caminar en Blender para trabajar el equilibrio, el peso y la silueta.",
+    "enlaces": [
+      {
+        "texto": "Ver proyecto",
+        "url": "https://www.therookies.co/projects/95687"
       }
     ]
   }
