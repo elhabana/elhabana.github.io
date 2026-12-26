@@ -5,8 +5,8 @@
     "tipo": "juego",
     "etiqueta": "Shooter roguelike",
     "imagen": "assets/projects/roller-hunter.webp",
-    "ancho": 800,
-    "alto": 600,
+    "ancho": 900,
+    "alto": 675,
     "descripcion": "Patinaje y combate en tercera persona, con hordas y progresión roguelike.",
     "enlaces": [
       {
@@ -30,8 +30,8 @@
     "tipo": "juego",
     "etiqueta": "Multijugador",
     "imagen": "assets/projects/fps-online.webp",
-    "ancho": 450,
-    "alto": 338,
+    "ancho": 900,
+    "alto": 675,
     "descripcion": "Prototipo de combate online con sincronización de jugadores y disparos hitscan.",
     "enlaces": [
       {
@@ -55,8 +55,8 @@
     "tipo": "juego",
     "etiqueta": "Arcade 2D",
     "imagen": "assets/projects/finger-run.webp",
-    "ancho": 800,
-    "alto": 600,
+    "ancho": 900,
+    "alto": 675,
     "descripcion": "Un endless runner para esquivar, sobrevivir y superar tu última marca.",
     "enlaces": [
       {
@@ -80,8 +80,8 @@
     "tipo": "3d",
     "etiqueta": "Entorno 3D",
     "imagen": "assets/projects/attic.webp",
-    "ancho": 450,
-    "alto": 338,
+    "ancho": 900,
+    "alto": 675,
     "descripcion": "Iluminación cálida, composición y materiales para crear una atmósfera acogedora y envejecida.",
     "enlaces": [
       {
@@ -96,8 +96,8 @@
     "tipo": "video",
     "etiqueta": "Animación 2D",
     "imagen": "assets/projects/animation.webp",
-    "ancho": 800,
-    "alto": 600,
+    "ancho": 900,
+    "alto": 675,
     "descripcion": "Assets de Photoshop con rigging e IK dentro de Unity.",
     "enlaces": [
       {
@@ -112,8 +112,8 @@
     "tipo": "3d",
     "etiqueta": "Blender · Photoshop",
     "imagen": "assets/projects/paintover.webp",
-    "ancho": 800,
-    "alto": 600,
+    "ancho": 900,
+    "alto": 675,
     "descripcion": "Modelado y composición en Blender, refinados después con pintura digital.",
     "enlaces": [
       {
