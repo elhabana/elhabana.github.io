@@ -5,8 +5,8 @@
     "tipo": "juego",
     "etiqueta": "Shooter roguelike",
     "imagen": "assets/projects/roller-hunter.webp",
-    "ancho": 900,
-    "alto": 675,
+    "ancho": 600,
+    "alto": 450,
     "descripcion": "Patinaje y combate en tercera persona, con hordas y progresión roguelike.",
     "enlaces": [
       {
@@ -30,8 +30,8 @@
     "tipo": "juego",
     "etiqueta": "Multijugador",
     "imagen": "assets/projects/fps-online.webp",
-    "ancho": 900,
-    "alto": 675,
+    "ancho": 600,
+    "alto": 450,
     "descripcion": "Prototipo de combate online con sincronización de jugadores y disparos hitscan.",
     "enlaces": [
       {
@@ -55,8 +55,8 @@
     "tipo": "juego",
     "etiqueta": "Arcade 2D",
     "imagen": "assets/projects/finger-run.webp",
-    "ancho": 900,
-    "alto": 675,
+    "ancho": 600,
+    "alto": 450,
     "descripcion": "Un endless runner para esquivar, sobrevivir y superar tu última marca.",
     "enlaces": [
       {
@@ -80,8 +80,8 @@
     "tipo": "web",
     "etiqueta": "Mando móvil · Web",
     "imagen": "assets/projects/batpad.webp",
-    "ancho": 900,
-    "alto": 675,
+    "ancho": 600,
+    "alto": 450,
     "descripcion": "Con Fausto Piquioni: escaneas un QR y tu móvil es el mando.",
     "enlaces": [
       {
@@ -96,8 +96,8 @@
     "tipo": "3d",
     "etiqueta": "Entorno 3D",
     "imagen": "assets/projects/attic.webp",
-    "ancho": 900,
-    "alto": 675,
+    "ancho": 600,
+    "alto": 450,
     "descripcion": "Iluminación cálida, composición y materiales para crear una atmósfera acogedora y envejecida.",
     "enlaces": [
       {
@@ -112,8 +112,8 @@
     "tipo": "video",
     "etiqueta": "Animación 2D",
     "imagen": "assets/projects/animation.webp",
-    "ancho": 900,
-    "alto": 675,
+    "ancho": 600,
+    "alto": 450,
     "descripcion": "Assets de Photoshop con rigging e IK dentro de Unity.",
     "enlaces": [
       {
@@ -128,8 +128,8 @@
     "tipo": "3d",
     "etiqueta": "Blender · Photoshop",
     "imagen": "assets/projects/paintover.webp",
-    "ancho": 900,
-    "alto": 675,
+    "ancho": 600,
+    "alto": 450,
     "descripcion": "Modelado y composición en Blender, refinados después con pintura digital.",
     "enlaces": [
       {
@@ -144,8 +144,8 @@
     "tipo": "3d",
     "etiqueta": "Animación · Blender",
     "imagen": "assets/projects/poses-3d.webp",
-    "ancho": 900,
-    "alto": 675,
+    "ancho": 600,
+    "alto": 450,
     "descripcion": "Poses y ciclos de caminar en Blender para trabajar el equilibrio, el peso y la silueta.",
     "enlaces": [
       {
