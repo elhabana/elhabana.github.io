@@ -1,167 +1,494 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio de videojuegos, código y 3D">
-  <meta name="theme-color" content="#08090b">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Habana">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:url" content="https://elhabana.github.io/">
-  <meta property="og:title" content="Cristian Habana">
-  <meta property="og:description" content="Portfolio de videojuegos, código y 3D">
-  <meta property="og:image" content="https://elhabana.github.io/assets/identity/og-image.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Habana, game developer y creative coder: el gato del portfolio con gorra y sudadera sobre una ciudad en blanco y negro.">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Cristian Habana</title>
-  <link rel="icon" type="image/webp" href="assets/identity/habana.webp?v=20261220-1955">
-  <link rel="stylesheet" href="css/styles.css?v=20261227-0145">
-  <script src="js/main.js?v=20261226-2152" defer></script>
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js/+esm" } }</script>
-  <!-- La escena 3D (Three.js) solo en PC: en móvil el gato se ve a 112 px y bloqueaba la carga más de 1 s. -->
-  <script type="module">if (matchMedia('(min-width: 701px)').matches) import('./js/hero-3d.js?v=20261020-0206');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio de videojuegos, código y 3D">
+<meta name="theme-color" content="#08090b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Habana">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://elhabana.github.io/">
+<meta property="og:title" content="Cristian Habana">
+<meta property="og:description" content="Portfolio de videojuegos, código y 3D">
+<meta property="og:image" content="https://elhabana.github.io/assets/identity/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Habana, game developer y creative coder: el gato del portfolio con gorra y sudadera sobre una ciudad en blanco y negro.">
+<meta name="twitter:card" content="summary_large_image">
+<title>Cristian Habana</title>
+<link rel="icon" type="image/webp" href="img/habana.webp">
+<style>
+:root{--t:0.84}
+:root{--w:max(100vw,177.78svh);--h:max(56.25vw,100svh);--sx:calc((100vw - var(--w))*.5);--sy:calc((100svh - var(--h))*.7);color-scheme:dark;--luz:#8d9097;--gx:27%;font-family:"Segoe UI",Arial,sans-serif;background:#050505;color:#f0f1f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+header{position:absolute;z-index:9;inset:0 0 auto;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,44px);font-size:14px}
+header b{display:flex;gap:10px;align-items:center}header img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+#mov{padding:9px 14px;border:1px solid #ffffff2b;border-radius:99px;color:#c9cbd0}
+main{position:relative;height:100svh;min-height:600px;overflow:clip}
+.foco{position:absolute;left:var(--gx);top:46%;width:min(95vw,1150px);aspect-ratio:1.35;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--luz),transparent);opacity:.36}
+.gato{position:absolute;z-index:3;left:var(--gx);top:70px;bottom:26px;aspect-ratio:.9;transform:translateX(-50%);pointer-events:none}
+.gato canvas{position:relative;width:100%;height:100%}
+.gato i{position:absolute;bottom:0;left:14%;right:14%;height:52px;border-radius:50%;background:radial-gradient(closest-side,#000,#0000)}
+.e{position:absolute;z-index:4;inset:76px clamp(16px,3vw,44px) 36px;visibility:hidden;opacity:0;pointer-events:none}
+.e.ya{visibility:visible;opacity:1}.e.ya>*{pointer-events:auto}
+.volver{position:absolute;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);padding:12px 22px;border-radius:99px;background:#f0f1f3;color:#0a0a0b;font-weight:600}
+[data-e=inicio] .volver{display:none}
+.mitad{display:grid;align-content:center;gap:clamp(14px,2.6vh,26px);padding-left:52%}.mitad.iz{padding:0 50% 40px 0}
+h1,h2{margin:0;font-size:clamp(38px,5vw,76px);line-height:1;letter-spacing:-.035em}
+p{margin:0;font-size:clamp(16px,1.35vw,20px);line-height:1.5;color:#cfd1d6;max-width:34em}
+#e-proyectos{perspective:1500px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;padding-bottom:4px}
+.lado{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:12px}.lado.i{transform:rotateY(9deg);transform-origin:left}.lado.d{grid-column:3;grid-row:1;transform:rotateY(-9deg);transform-origin:right}
+.p{position:relative;display:flex;align-items:center;padding:0 16px;border:1px solid #ffffff24;border-radius:18px;overflow:hidden;background:#0e0e10}
+.p img{position:absolute;right:0;top:0;height:100%;aspect-ratio:4/3;object-fit:contain;opacity:.88} /* entera: la portada lleva el nombre dentro */
+.p span{position:relative;max-width:38%;font-size:clamp(15px,1.25vw,19px);line-height:1.2;font-weight:600}
+.p.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 44px -8px var(--c)}.p.on img{opacity:1}
+.tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px}
+.tipos button{padding:20px;border:1px solid #ffffff26;border-radius:18px;background:#121215cc}.tipos strong{display:block;font-size:24px}.tipos span{font-size:15px;color:#b4b6bb}.tipos .on{border-color:var(--c);background:color-mix(in srgb,var(--c) 26%,#121215)}
+.yo{display:flex;gap:16px;align-items:center}.yo img{flex:none;width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.enl{display:flex;flex-wrap:wrap;gap:10px}.enl a{padding:12px 20px;border:1px solid #ffffff33;border-radius:99px;font-weight:600}.enl .on{background:#f0f1f3;color:#0a0a0b}
+.vivo .gato,.vivo .foco{transition:left .75s cubic-bezier(.6,0,.2,1)}.vivo .e{transition:opacity .35s .3s}.vivo .p{transition:.2s}
+@media(max-width:820px){
+ :root{--gx:50%!important}main{height:auto;min-height:100svh;overflow:clip;padding-top:calc(max(50svh,330px) + 66px)}.gato{top:60px;bottom:auto;height:50svh;min-height:330px}.foco{top:34svh;width:160vw}
+ .e{position:relative;inset:auto;display:none;padding:0 16px 96px!important}.e.ya{display:grid}.e:not(.ya){display:none!important}
+ #e-proyectos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lado,.lado.d{transform:none!important;grid-column:auto;grid-template-rows:repeat(4,116px)}
+ .volver{position:fixed}.tipos button{padding:14px}
+}
+.cuarto{position:absolute;left:var(--sx);top:var(--sy);width:var(--w);height:var(--h);transform-origin:var(--ox,50%) var(--oy,50%)}
+body:not([data-e=inicio]) .cuarto{transform:scale(1.9);filter:brightness(.3) blur(5px)}
+.vivo .cuarto{transition:transform .9s cubic-bezier(.6,0,.2,1),filter .7s}
+[data-e=inicio] .foco{opacity:.16}
+#e-inicio{inset:0;padding:0}
+/* la sombra solo se ve donde hay suelo: ni en la pared ni sobre el agujero */
+.suelo{position:absolute;left:var(--sx);top:var(--sy);width:var(--w);height:var(--h);opacity:0;pointer-events:none;clip-path:polygon(evenodd,0.00% 92.59%,5.73% 88.89%,17.45% 82.22%,30.21% 71.30%,40.62% 71.11%,40.62% 79.44%,67.71% 80.56%,71.09% 88.89%,94.06% 89.63%,100.00% 96.30%,100.00% 100.00%,0.00% 100.00%,0.00% 92.59%,13.96% 88.89%,33.33% 84.81%,46.09% 85.00%,43.49% 86.48%,56.88% 87.78%,49.74% 89.81%,43.23% 92.04%,50.62% 93.98%,47.66% 95.19%,61.56% 95.83%,54.43% 98.43%,31.25% 97.78%,28.91% 97.69%,31.51% 96.30%,26.56% 95.09%,32.29% 93.52%,31.25% 92.59%,15.62% 89.07%,13.96% 88.89%)}
+.sombra{position:absolute;left:calc(var(--gx) - var(--sx));top:calc(82.85% - 45.54%*var(--t));height:calc(47.69%*var(--t));margin-left:calc(var(--h)*-0.2146*var(--t));filter:brightness(0) blur(4px);transform-origin:50% 95.5%;transform:skewX(-78deg) scaleY(.09)}
+[data-e=inicio] .suelo{opacity:.78}.vivo .suelo{transition:opacity .3s}.vivo .sombra{transition:left .75s cubic-bezier(.6,0,.2,1)}
+@media(max-width:820px){.suelo{display:none}}
+@media(min-width:821px){[data-e=inicio] .gato{top:calc(var(--sy) + var(--h)*(894.8 - 491.8*var(--t))/1080);bottom:auto;height:calc(var(--h)*515/1080*var(--t))}.vivo .gato{transition:left .75s cubic-bezier(.6,0,.2,1),top .75s,height .75s}}
+@media(max-width:820px){
+ .cuarto{height:62svh;width:110.2svh;left:-14svh;top:0;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+ #e-inicio{gap:10px}
+}
+.cuarto{background:url(img/habitacion.webp) 0 0/100% 100%}
+/* mezcla «overlay»: dentro del haz la habitación recibe más luz y fuera, menos de la mitad */
+.focal{position:absolute;left:calc(var(--sx) - var(--w));top:var(--sy);width:calc(var(--w)*2);height:var(--h);transform:translateX(calc(var(--w)*var(--fx,960)/1920));background:url(img/haz.webp) 0 0/100% 100%;mix-blend-mode:overlay;opacity:0;pointer-events:none}
+@media(min-width:821px){.obj.luz .flota::before{opacity:1;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 0 72%,#000c,#0006 22%,#0000 40%),radial-gradient(ellipse 85% 95% at 50% 0,#9cc8e85c,#7fb0d626 55%,#0000);z-index:0}.obj.on .flota::after{background:linear-gradient(#050a13d0,#050a1380 17%,#0000 36%),linear-gradient(#0000 45%,#02050cc0)}.obj.on .flota{box-shadow:inset 0 0 0 1px #d8efff,inset 0 3px 0 #fffaf0,0 26px 50px -14px #000d}
+ [data-e=inicio] .gato i{opacity:var(--a,0);left:16%;right:16%;bottom:-1%;height:9%;background:radial-gradient(closest-side,#000d,#000a 55%,#0000)}}
+.peldanos{position:absolute;--u:calc(var(--w)/1920);left:calc(var(--sx) + var(--u)*1200);top:calc(var(--sy) + var(--u)*540);width:calc(var(--u)*720);height:calc(var(--u)*540);background:url(img/escalera.webp) 0 0/100% 100%;opacity:0;pointer-events:none}[data-e=inicio] .peldanos.da{opacity:1}.vivo .peldanos{transition:opacity .5s}@media(max-width:820px){.peldanos{display:none}}
+.velo{background-image:url(img/aviva.webp);mix-blend-mode:color-dodge}.aire{background-image:url(img/aire.webp);mix-blend-mode:normal}[data-e=inicio] .focal.da{opacity:1}[data-e=inicio] .velo.da{opacity:var(--velo,0)}.vivo .focal{transition:opacity .5s,transform .6s cubic-bezier(.6,0,.2,1)}@media(max-width:820px){.focal{display:none}}
+#e-inicio{perspective:1800px;perspective-origin:35% 50%}
+.obj{position:absolute;--u:calc(var(--w)/1920);left:calc(var(--sx) + var(--u)*var(--x));top:calc(var(--sy) + var(--u)*175);width:calc(var(--u)*325);height:calc(var(--u)*640);transform:rotateY(-10deg)}
+.obj::after{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:101%;height:16%;border-radius:50%;background:radial-gradient(closest-side,#9fd4f0,#0000);opacity:.16}
+.flota{position:absolute;inset:0;display:block;overflow:hidden;border-radius:4px;background:#060b14;box-shadow:inset 0 0 0 1px #a9d8f24d,0 30px 60px -20px #000c}
+.flota::after{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(105deg,#cfeaff1f,#0000 32%),linear-gradient(#0000 45%,#050a13f2 82%);box-shadow:inset 0 0 0 1px #a9d8f24d}
+.flota img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.8)}
+.e:has(.obj.on) .obj:not(.on) img{filter:saturate(.8) brightness(.55)}
+.pie{position:absolute;z-index:1;left:0;right:0;bottom:0;display:block;padding:calc(var(--w)*26/1920)}
+.pie strong{display:block;font-weight:600;font-size:calc(var(--w)*40/1920);line-height:1.1;letter-spacing:-.015em;color:#dbe5ee}
+.pie small{display:block;margin-top:.45em;font-size:max(13px,calc(var(--w)*19/1920));color:#b9c6d2}
+.obj.on{outline-offset:8px}.obj.on::after{opacity:0}.obj.on img{filter:brightness(1.1)}.obj.on .flota{box-shadow:inset 0 0 0 1px #d8efff,0 26px 50px -14px #000d}.obj.on .flota::after{box-shadow:inset 0 0 0 1px #e4f4ff}.obj.on strong{color:#fff}
+.vivo .flota img{transition:filter .45s}.vivo .obj::after{transition:opacity .45s}.vivo .flota{transition:box-shadow .45s;animation:flota 7s ease-in-out calc(var(--k)*-2.3s) infinite alternate}
+@keyframes flota{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+@media(max-width:820px){
+ .obj{position:relative;left:auto;top:auto;width:100%;height:112px;transform:none}.obj::after{display:none}
+ .flota::after{background:linear-gradient(90deg,#050a13e6 25%,#050a1355)}.pie{bottom:auto;top:50%;transform:translateY(-50%);padding:0 20px}.pie strong{font-size:25px}.pie small{font-size:14px}
+}
+/* saludo = notificación que le llega al móvil al Gato; crece desde su bolsillo */
+.saludo{position:absolute;left:calc(var(--sx) + var(--w)*110/1920);top:calc(var(--sy) + var(--h)*140/1080);width:calc(var(--w)*540/1920);display:grid;gap:18px;transform-style:preserve-3d;transform:rotateY(17deg) rotateX(-5deg)}
+.noti{display:flex;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(100deg,#24415a,#101d2e 45%,#0b1422);box-shadow:inset 0 0 0 1px #a9d8f24d,inset 2px 1px 0 #cfeaff59,-1px 0.7px 0 #5d8fae,-2px 1.4px 0 #1d3348,-3px 2.1px 0 #1d3348,-4px 2.8px 0 #1d3348,-5px 3.5px 0 #1d3348,-6px 4.2px 0 #1d3348,-7px 4.9px 0 #1d3348,-8px 5.6px 0 #0c1826,-9px 6.3px 0 #0c1826,-24px 46px 40px -14px #000b}
+.noti img{flex:none;width:44px;height:44px;border-radius:11px;object-fit:cover}.noti>div{flex:1}
+.de{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#b9c6d2}.de i{font-style:normal}
+.noti h1{margin:3px 0 4px;font-size:clamp(20px,calc(var(--w)*31/1920),34px);line-height:1.15;letter-spacing:-.015em}
+.noti p{font-size:clamp(14px,calc(var(--w)*20/1920),20px);line-height:1.4;color:#d5dde5}
+.dos{grid-column:2;grid-row:1;align-self:start;justify-self:center;width:min(100%,330px);padding:10px 16px;border-radius:15px}.dos .de{font-size:14px;color:#e6edf3}.dos i{color:#b9c6d2}
+.vivo .noti{animation:llega .55s cubic-bezier(.2,1.25,.4,1) .7s backwards}
+.vivo .saludo{animation:mece 6s ease-in-out infinite alternate}
+@keyframes mece{from{transform:rotateY(19deg) rotateX(-6deg) translateY(-5px)}to{transform:rotateY(13deg) rotateX(-3deg) translateY(5px)}}
+@keyframes llega{from{opacity:0;transform:translateY(60px) scale(.55)}}
+@media(max-width:820px){.saludo,.vivo .saludo{transform:none;animation:none}.saludo{position:static;width:auto;order:-1;grid-column:1/-1}.noti h1{font-size:24px}.noti p{font-size:16px}}
+#e-inicio:focus{outline:0}
+@media(min-width:821px){[data-e=proyectos] .gato{top:136px}}
+@media(max-width:820px){.dos{grid-column:1/-1;grid-row:auto;width:100%;order:-1}.lado.d{grid-row:auto}}
+/* G172 */
+.ia{font-size:14px;color:#b4b6bb}
+/* G120: el Gato anda por el cuadro; la x la pone la máquina de estados, sin transición */
+@media(min-width:821px){
+ body[data-e=inicio] .gato{z-index:5}.vivo[data-e=inicio] :is(.gato,.sombra){transition:none}
+ .obj{width:calc(var(--u)*var(--an,325))}.vivo .obj{transition:left .6s cubic-bezier(.6,0,.2,1),width .6s cubic-bezier(.6,0,.2,1)}
+ .sombra.real{margin-left:calc(var(--h)*-.4292*var(--t));filter:none;transform:none;-webkit-mask-image:linear-gradient(90deg,#000 68%,#0000 97%);mask-image:linear-gradient(90deg,#000 68%,#0000 97%)}
+ .obj.va::before{content:"";position:absolute;inset:0 -35% 0 -40%} /* al apartarse, el panel sigue bajo el ratón */
+}
+/* G122: tarjeta con grosor de verdad: capas una detrás de otra; el canto izquierdo recibe la ventana */
+@media(min-width:821px){
+ .saludo .noti{position:relative;transform-style:preserve-3d;box-shadow:inset 0 0 0 1px #a9d8f266,inset 2px 1px 0 #e2f3ff80}
+ .saludo .noti::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(112deg,#d9f0ff2e,#d9f0ff08 30%,#0000 46%)}
+ .capa{position:absolute;inset:0;border-radius:20px;transform:translate3d(calc(var(--n)*-.7px),calc(var(--n)*.8px),calc(var(--n)*-1.6px));background:linear-gradient(100deg,#86b9d6,#3d6784 4%,#1b3044 18%,#0d1926)}
+ .saludo .noti>:not(.capa){position:relative;z-index:1} /* si el navegador aplana la tarjeta, el texto sigue delante */
+ .capa:first-child{box-shadow:-10px 44px 46px -10px #000c,0 34px 90px 0 #a9d8f22e}
+ .vivo .saludo .noti{animation:none}.vivo:not(.avisado) .saludo .noti{visibility:hidden}
+ .vivo.avisado .saludo .noti{animation:sale .6s cubic-bezier(.2,1.2,.4,1) .1s backwards}
+}
+@keyframes sale{from{transform:translate(var(--dx,0px),var(--dy,60px)) scale(.04)}}
+@media(max-width:820px){.capa{display:none}}
+/* G127: títulos arriba y en una línea (el Gato pasa por delante de la mitad baja), panel que cede y aviso recibido */
+.pie strong,.pie small{white-space:nowrap}
+@media(min-width:821px){
+ .pie{top:0;bottom:auto;padding:calc(var(--u)*24) calc(var(--u)*18)}.pie small{font-size:max(12px,calc(var(--u)*18))}
+ .flota::after{background:linear-gradient(105deg,#cfeaff1f,#0000 32%),linear-gradient(#050a13f2,#050a13b0 17%,#0000 42%)}
+ .obj{transform-origin:100% 50%}.obj.toca{transform:translateX(calc(var(--u)*4)) rotateY(-13deg)}
+ .vivo .obj{transition:left .6s cubic-bezier(.6,0,.2,1),width .6s cubic-bezier(.6,0,.2,1),transform .5s cubic-bezier(.3,1.9,.5,1)}
+ .flota::before{content:"";position:absolute;z-index:2;left:0;top:44%;width:46%;height:56%;background:radial-gradient(ellipse at 0 42%,#000e,#0008 38%,#0000 70%);opacity:0}
+ .toca .flota::before{opacity:1}.vivo .flota::before{transition:opacity .3s}
+}
+.nuevo{display:flex;align-items:center;gap:7px;color:#cfeaff;font-weight:600}.nuevo::before{content:"";width:9px;height:9px;border-radius:50%;background:#6cc4ff;box-shadow:0 0 10px #6cc4ff}
+.haz{position:absolute;left:-26%;top:-25%;width:74%;height:69%;filter:blur(16px);mix-blend-mode:screen;opacity:0}
+.haz::before{content:"";position:absolute;inset:0;clip-path:polygon(86% 100%,93% 100%,88% 0,22% 0);background:linear-gradient(0deg,#bfe6ff,#8fcdf066 45%,#8fcdf000 96%)}
+.mirando .haz{opacity:.36}.vivo .haz{transition:opacity .5s}.vivo:not(.avisado) .haz{opacity:0}@media(max-width:820px){.haz{display:none}}
+.pulso{position:absolute;z-index:1;left:40.2%;top:44.6%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;background:radial-gradient(closest-side,#bfe6ff8c,#7cc4f03d 38%,#0000);mix-blend-mode:screen;opacity:0}
+.mirando .pulso{opacity:.55}.vivo .pulso{transition:opacity .35s}.vivo:not(.avisado) .pulso{opacity:0}
+.vivo.avisado.mirando .pulso{animation:pulso 1.1s ease-out}
+@keyframes pulso{0%{opacity:0;transform:scale(.3)}22%{opacity:1;transform:scale(1.25)}50%{opacity:.35;transform:scale(.9)}68%{opacity:.85;transform:scale(1.05)}}
+@media(max-width:820px){header{font-size:13px;white-space:nowrap}#mov{padding:9px 12px;font-size:12px}[data-e]:not([data-e=inicio]) .volver{bottom:14px;box-shadow:0 14px 26px 34px #050505e0}}
+.gato canvas{transform-origin:50% 95%}.vivo:is(.mirando,[data-e=sobre]) .gato canvas{animation:respira 3.4s ease-in-out infinite}
+@keyframes respira{50%{transform:scaleY(1.008)}}
+/* Móvil pensado como móvil: el menú cabe en una pantalla, con los paneles al alcance del pulgar; dentro, Gato de medio cuerpo y barra abajo */
+.barra,.titulo{display:none}
+@media(max-width:820px){
+ header{padding:12px 14px}#mov{padding:9px 12px;border-color:#ffffff22}
+ .cuarto{height:142svh;width:252.5svh;left:-57.5svh;top:-34svh;-webkit-mask:none;mask:none}
+ [data-e=inicio] main{height:100svh;min-height:560px;padding:0}
+ #e-inicio.ya{position:absolute;inset:64px 14px max(14px,env(safe-area-inset-bottom));padding:0!important;grid-template:auto 1fr clamp(104px,17svh,148px)/repeat(3,minmax(0,1fr));gap:10px}
+ #e-inicio .saludo{grid-row:1;order:0}#e-inicio .noti{padding:12px 14px}#e-inicio .noti h1{font-size:21px}#e-inicio .noti p{font-size:15px;line-height:1.35}
+ #e-inicio .obj{grid-row:3;height:100%}#e-inicio .flota{border-radius:14px}#e-inicio .flota::after{border-radius:14px;background:linear-gradient(#050a1300 25%,#050a13f2 80%)}
+ #e-inicio .flota img{filter:none}#e-inicio .obj:active .flota img{filter:brightness(1.2)}
+ #e-inicio .pie{top:auto;bottom:11px;transform:none;padding:0 4px;text-align:center}#e-inicio .pie strong{font-size:clamp(15px,4.5vw,19px)}#e-inicio .pie small{display:none}
+ #e-inicio .obj:active .flota{box-shadow:inset 0 0 0 2px #d8efff}
+ [data-e=inicio] .gato{top:max(206px,31svh);bottom:calc(clamp(104px,17svh,148px) + 26px);height:auto;min-height:0;max-width:96vw}[data-e=inicio] .gato canvas{object-fit:contain;object-position:50% 100%}
+ /* sombra pegada a las suelas y otra que cae a la derecha: la luz entra por la ventana de la izquierda */
+ [data-e=inicio] .gato i{left:20%;right:14%;bottom:0;height:44px;background:radial-gradient(closest-side,#000 25%,#000c 55%,#0000)}
+ [data-e=inicio] .gato i::after{content:"";position:absolute;left:28%;top:14px;width:105%;height:44px;border-radius:50%;background:radial-gradient(closest-side,#000b,#0000);transform:rotate(7deg)}
+ body:not([data-e=inicio]) main{padding-top:226px;min-height:100svh}
+ body:not([data-e=inicio]) .gato{left:74%;top:56px;height:330px;min-height:0;-webkit-mask:linear-gradient(#000 38%,#0000 51%);mask:linear-gradient(#000 38%,#0000 51%)}
+ body:not([data-e=inicio]) .gato i{display:none}body:not([data-e=inicio]) .foco{left:74%;top:150px;width:120vw}
+ .e:not(#e-inicio){padding:0 16px 112px!important}
+ .mitad.ya{gap:16px}.e:not(#e-inicio) h2{position:absolute;left:16px;top:-142px;width:46%;height:126px;display:flex;align-items:flex-end;font-size:clamp(26px,7.6vw,32px);line-height:1.08}
+ #e-proyectos.ya{grid-template-columns:minmax(0,1fr)}#e-proyectos .lado{grid-template-rows:none;grid-auto-rows:132px}
+ .p{padding:0 18px;border-left:3px solid var(--c)}.p img{opacity:1}.p span{max-width:calc(100% - 184px);font-size:18px}
+ .tipos{max-width:none}.tipos button{padding:18px 16px;min-height:112px}.enl{display:grid;grid-template-columns:1fr 1fr}.enl a{text-align:center;padding:14px 8px}
+ .volver{display:none!important}
+ /* al entrar, el foco va a la primera opción para el teclado; con el dedo no tiene que parecer elegida */
+ .p.on:not(:focus-visible){border-color:#ffffff24;border-left-color:var(--c);box-shadow:none}.tipos .on:not(:focus-visible){border-color:#ffffff26;background:#121215cc}.enl .on:not(:focus-visible){background:none;color:inherit}
+ .yo{margin-top:18px}
+ body:not([data-e=inicio]) .barra{display:grid;position:fixed;z-index:9;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border:1px solid #ffffff24;border-radius:20px;background:#0c1420f2;box-shadow:0 10px 40px 20px #050505b0}
+ .barra a{display:grid;place-items:center;min-height:46px;border-radius:15px;font-size:14px;font-weight:600;color:#b9c6d2}
+ [data-e=proyectos] .barra [href="#proyectos"],[data-e=encargo] .barra [href="#encargo"],[data-e=sobre] .barra [href="#sobre"]{background:#e8f1f8;color:#0a0f16}
+ .titulo{display:block}
+}
+@media(max-width:820px) and (max-height:640px){[data-e=inicio] .gato{top:196px}}
+/* Encargos: se elige el tipo y el formulario sale en la misma pantalla */
+.tipos button:last-child{grid-column:1/-1;display:flex;gap:12px;align-items:baseline;padding-block:14px;min-height:0}
+.pedido{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;max-width:620px}
+.pide .pedido{display:grid}.pide>p{display:none}.pide h2{font-size:clamp(30px,3vw,46px)}.pide.mitad{padding-bottom:50px;overflow-y:auto;scrollbar-width:none}
+.pide .tipos{display:flex;flex-wrap:wrap;gap:8px}.pide .tipos button{padding:9px 16px;min-height:44px;border-radius:99px}.pide .tipos strong{font-size:16px}.pide .tipos span{display:none}
+.tipos [aria-pressed=true],.tipos [aria-pressed=true].on:not(:focus-visible){border-color:var(--c);background:color-mix(in srgb,var(--c) 30%,#121215)}
+.pedido label{display:grid;gap:6px;font-size:14px;color:#cfd1d6}.pedido .todo{grid-column:1/-1}.pedido small{color:#a4a7ad;font-size:13px}
+.pedido input,.pedido textarea{width:100%;padding:11px 14px;border:1px solid #ffffff33;border-radius:14px;background:#0b0f16e6;color:#f0f1f3;font:16px/1.4 "Segoe UI",Arial,sans-serif}.pedido textarea{resize:none;height:96px}
+.pedido :is(input,textarea):focus{outline:2px solid var(--c,#a9d8f2);outline-offset:1px}
+.trampa{position:absolute;left:-9999px}
+.fin{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.fin button{padding:12px 22px;border-radius:99px;background:#f0f1f3;color:#0a0a0b;font-weight:600}.fin button:disabled{opacity:.55}.fin p{flex:1 1 200px;font-size:14px;line-height:1.35}
+.fin [data-k=bien]{color:#8fe0a4}.fin [data-k=mal]{color:#ffb3a8}
+@media(max-width:820px){.pide.mitad{overflow:visible}.pedido{max-width:none}.pedido textarea{height:130px}}
+@media(max-width:480px){.pedido{grid-template-columns:minmax(0,1fr)}}
+/* Ficha de un proyecto: panel grande y el Gato al lado, mirándolo */
+#e-ficha{perspective:1800px;padding:0 0 46px 37%}
+.panel{display:flex;flex-direction:column;height:100%;border:1px solid #ffffff2b;border-radius:22px;overflow:hidden;background:#0b0f16f2;box-shadow:0 0 0 1px #0006,0 30px 80px -30px var(--c)}
+.marco{position:relative;flex:1;min-height:0;overflow:hidden;background:#050709;border-bottom:2px solid var(--c)}
+.marco img,.marco video,.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}.marco .fondo{object-fit:cover;filter:blur(26px) brightness(.45);transform:scale(1.15)}
+.marco .tapado{opacity:0}.espera{position:absolute;z-index:1;left:50%;bottom:22px;transform:translateX(-50%);padding:14px 24px;border-radius:99px;background:#0a0f16e6;color:#e8f1f8;font-size:16px}
+.ver{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:22px}.ver span{padding:14px 24px;border-radius:99px;background:#f0f1f3;color:#0a0a0b;font-weight:600;box-shadow:0 8px 30px #000a}.ver:focus-visible{outline-offset:-6px}
+.datos{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:16px 22px 18px}.datos h2{font-size:clamp(24px,2.3vw,34px)}.datos p{font-size:16px;line-height:1.4}.datos .clase{font-size:14px;color:#b4b6bb}
+.datos .enl{grid-column:2;grid-row:1/4;justify-content:flex-end;max-width:300px}.datos .enl a{padding:11px 18px;white-space:nowrap;flex:none}@media(max-width:820px){.datos .enl{display:flex}}.datos .atras{display:none}
+@media(min-width:821px){.panel{transform:rotateY(-5deg);transform-origin:right}.vivo .ya .panel{animation:llega .5s cubic-bezier(.2,.8,.3,1) backwards}}
+@keyframes llega{from{opacity:0;transform:translateX(60px) rotateY(-14deg)}}
+@media(max-width:820px){#e-ficha .panel{height:auto;overflow:visible}.marco{flex:none;aspect-ratio:4/3;border-radius:21px 21px 0 0}.datos{grid-template-columns:minmax(0,1fr);gap:10px}.datos .enl{grid-area:auto;max-width:none;margin-top:6px}.datos .atras{display:block;grid-column:1/-1}[data-de=proyectos] .barra [href="#proyectos"],[data-de=sobre] .barra [href="#sobre"]{background:#e8f1f8;color:#0a0f16}}
+/* Tablet en horizontal o ventana estrecha: la habitación se recorta por los lados, pero el mensaje y los paneles caben enteros */
+@media(min-width:821px) and (max-aspect-ratio:8/5){#e-inicio{--w:111vw;--sx:-5.5vw}}
+</style>
 </head>
-<body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <a class="corner-brand" href="#inicio" aria-label="Cristian Rivero Llácer, Habana, inicio"><img src="assets/identity/habana.webp?v=20261220-1955" alt="" width="38" height="38"><span><strong>Cristian Rivero Llácer</strong><small>Habana / elhabana</small></span></a>
-  <div class="top-controls">
-    <div class="screen-count" aria-hidden="true"><span id="current-screen">01</span><span> / 05</span></div>
-    <button type="button" class="hero-effects-toggle" id="hero-effects-toggle" aria-pressed="false" hidden>Activar efectos</button>
-  </div>
-  <div class="site-atmosphere" aria-hidden="true"><span class="hero-mote"></span><span class="hero-mote"></span><span class="hero-mote"></span><span class="hero-mote"></span><span class="hero-mote"></span><span class="hero-mote"></span></div>
-  <main id="contenido">
-    <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> PORTFOLIO INTERACTIVO / CRISTIAN RIVERO LLÁCER</p>
-        <h1 id="hero-title">Hola, soy<br><span>Habana<span class="hero-period">.</span></span></h1>
-        <p class="hero-lead">Hago videojuegos con código, curiosidad y un poco de carácter.</p>
-        <div class="chat-panel" aria-label="Mensajes del avatar">
-          <div class="chat-heading"><span class="chat-avatar">X_X</span><div><strong>El gato de Habana</strong><small><span class="status-dot"></span> EN LÍNEA</small></div></div>
-          <ol class="chat-messages" id="avatar-chat" aria-live="polite" aria-relevant="additions"></ol>
-          <div class="chat-compose"><button type="button" class="chat-chip chat-chip-greet" id="chat-greet"><span aria-hidden="true">👋</span> Saluda al gato</button><span class="avatar-greeting" id="avatar-greeting" role="status" aria-live="polite"></span><a class="chat-chip" href="#proyectos">Ver proyectos <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="hero-footnote"><span class="status-dot"></span> AHORA DESARROLLANDO <a href="#un-credibles">UN-CREDIBLES ↗</a><a class="hero-order" href="#encargo">PÍDEME UN TRABAJO ↗</a></div>
-      </div>
-      <div class="avatar-stage" role="group" aria-label="Avatar de Habana: un gato urbano con gorra, sudadera y zapatillas">
-        <div class="avatar-orbit avatar-orbit-one" aria-hidden="true"></div><div class="avatar-orbit avatar-orbit-two" aria-hidden="true"></div>
-        <span class="stage-label stage-label-top">ELHABANA / PLAYER 01</span>
-        <button type="button" class="avatar-greet" id="avatar-greet" aria-label="Saludar al gato" hidden><span aria-hidden="true">✦</span><span class="greet-label">Saludar</span></button>
-        <button type="button" class="avatar-sound" id="avatar-sound" aria-pressed="false" aria-label="Silenciar el sonido del chat" title="Silenciar sonido" hidden><svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6M22 9l-6 6"/></svg></button>
-        <div class="avatar-images"><img draggable="false" class="avatar-frame is-visible" src="assets/identity/avatar-neutral.webp" srcset="assets/identity/avatar-neutral-400.webp 400w, assets/identity/avatar-neutral.webp 1254w" sizes="(max-width: 700px) 112px, 50vw" alt="" width="1254" height="1254" fetchpriority="high"><img draggable="false" class="avatar-frame" src="assets/identity/avatar-talk.webp" srcset="assets/identity/avatar-talk-400.webp 400w, assets/identity/avatar-talk.webp 1254w" sizes="(max-width: 700px) 112px, 50vw" alt="" width="1254" height="1254" decoding="async"></div>
-        <span class="stage-label stage-label-bottom">UNITY <span>·</span> C# <span>·</span> GAMEPLAY</span>
-      </div>
-      <div class="hero-index" aria-hidden="true"><span>EXPLORA POR PANTALLAS</span><span>→</span></div>
-    </section>
-    <section class="section-shell about-section-modern" id="sobre-mi" aria-labelledby="about-title">
-      <div class="about-heading">
-        <p class="eyebrow">02 / DETRÁS DEL AVATAR</p>
-        <h2 id="about-title">Código, juego<br> y <em>carácter.</em></h2>
-        <div class="about-reel" id="reel">
-          <div class="reel-player"><a class="reel-play" href="https://www.youtube.com/watch?v=BUiMXoATEhk" aria-label="Reproducir la demo reel"><img src="assets/identity/reel.webp" alt="" width="960" height="540" loading="lazy"></a></div>
-          <p><span><span class="status-dot"></span> DEMO REEL / EN MOVIMIENTO</span><a href="https://www.youtube.com/watch?v=BUiMXoATEhk">Abrir en YouTube ↗</a></p>
-        </div>
-      </div>
-      <div class="about-content">
-        <img draggable="false" class="about-cat-sitting" src="assets/identity/gato-sentado.webp" alt="" aria-hidden="true" width="1080" height="1080" loading="lazy">
-        <p class="about-lead">Soy desarrollador de videojuegos. Me gusta convertir una mecánica en una experiencia que apetece repetir.</p>
-        <p>Trabajo desde la lógica de juego y los sistemas hasta la presentación visual de cada experiencia.</p>
-        <div class="about-identity">
-          <img src="assets/identity/habana.webp?v=20261220-1955" alt="Retrato de Cristian Rivero Llácer" width="58" height="58" loading="lazy">
-          <div><span>DETRÁS DE HABANA</span><h3>Cristian Rivero Llácer <small>«Habana»</small></h3><p>Valencia, España</p></div>
-          <button type="button" class="education-toggle" id="education-toggle" aria-label="Formación: desplegar o contraer estudios" aria-expanded="false" aria-controls="profile-education" title="Ver formación" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        </div>
-        <div class="skill-groups" aria-label="Áreas y herramientas">
-          <div class="skill-card"><div class="skill-card-head"><span class="skill-icon" aria-hidden="true">&lt;/&gt;</span><h3>Desarrollo</h3></div><ul class="tool-grid" aria-label="Herramientas de desarrollo">
-            <li><span class="tool-logo tool-logo-unity" tabindex="0" role="img" aria-label="Unity" data-name="Unity"><img src="assets/tools/unity.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="C#" data-name="C#"><img src="assets/tools/csharp.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="Netcode for GameObjects" data-name="Netcode for GameObjects"><img src="assets/tools/netcode.svg" alt="" loading="lazy"></span></li>
-          </ul></div>
-          <div class="skill-card"><div class="skill-card-head"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M12 18v3M8 21h8M9 13l7-7 2 2-7 7M9 13c-2 0-3 1-3 3 2 0 4-1 4-2"/></svg></span><h3>Creación visual</h3></div><ul class="tool-grid" aria-label="Herramientas de creación visual">
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="Blender" data-name="Blender"><img src="assets/tools/blender.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="Photoshop" data-name="Photoshop"><img src="assets/tools/photoshop.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="Substance 3D Painter" data-name="Substance 3D Painter"><img src="assets/tools/substance-painter.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo tool-logo-davinci" tabindex="0" role="img" aria-label="DaVinci Resolve" data-name="DaVinci Resolve"><img src="assets/tools/davinci-resolve.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="CapCut" data-name="CapCut"><img src="assets/tools/capcut.png" alt="" loading="lazy"></span></li>
-          </ul></div>
-        </div>
-        <div class="about-secondary">
-        <div class="learning-card" aria-label="Tecnologías e ideas por explorar">
-          <div><h3>En mi radar</h3><p>Por explorar</p></div>
-          <ul class="tool-grid" aria-label="HTML, CSS, Lua, JavaScript, Python y Unreal Engine">
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="HTML" data-name="HTML"><img src="assets/tools/html5.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="CSS" data-name="CSS"><img src="assets/tools/css3.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="Lua" data-name="Lua"><img src="assets/tools/lua.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="JavaScript" data-name="JavaScript"><img src="assets/tools/javascript.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo" tabindex="0" role="img" aria-label="Python" data-name="Python"><img src="assets/tools/python.svg" alt="" loading="lazy"></span></li>
-            <li><span class="tool-logo tool-logo-unreal" tabindex="0" role="img" aria-label="Unreal Engine" data-name="Unreal Engine"><img src="assets/tools/unrealengine.svg" alt="" loading="lazy"></span></li>
-          </ul>
-        </div>
-        <div class="education-summary" id="profile-education">
-        <div class="education-blocks" aria-label="Formación">
-          <div class="education-card"><span>01 / ACTUALMENTE</span><h3>Animación 3D, Juegos y Entornos Interactivos</h3><p>CFGS · Florida Universitaria</p></div>
-          <div class="education-card"><span>02 / GRADO MEDIO</span><h3>Sistemas Microinformáticos y Redes</h3><p>CFGM · IES Eduardo Primo</p></div>
-          <div class="education-card"><span>03 / FP BÁSICA</span><h3>Informática de Oficina</h3><p>FPB · IES Eduardo Primo</p></div>
-        </div>
-        </div></div>
-        <p class="secondary-experience">También trabajo con assets y contenido visual para GTA Roleplay / FiveM, con ajustes puntuales de scripts.</p>
-        <div class="social-links" aria-label="Perfiles profesionales"><a href="https://github.com/elhabana">GitHub ↗</a><a href="https://www.linkedin.com/in/cristianhabana/">LinkedIn ↗</a><a href="https://www.therookies.co/u/elhabana">The Rookies ↗</a></div>
-      </div>
-    </section>
-    <section class="section-shell projects-section" id="proyectos" aria-labelledby="projects-title">
-      <h2 id="projects-title" class="visually-hidden">Proyectos</h2>
-      <article class="development-card" id="un-credibles" aria-labelledby="development-title"><div class="development-mark" aria-hidden="true">U/C</div><div class="development-copy"><p><span class="status-dot"></span> EN DESARROLLO</p><h3 id="development-title">Un-Credibles</h3><span>Un party multijugador de superhéroes para hasta cuatro jugadores, con minijuegos competitivos.</span></div><span class="development-index" aria-hidden="true">PROYECTO EN CURSO</span><div class="projects-genie" aria-hidden="true"><img draggable="false" src="assets/identity/gato-skate.webp" alt="" width="360" height="360" loading="lazy"></div></article>
-      <!-- Las tarjetas salen de trabajos.json: para añadir un trabajo, añade una entrada allí. -->
-      <div class="thumbnail-grid" id="trabajos"></div>
-      <noscript><p class="works-note">Activa JavaScript para ver los trabajos, o míralos en <a href="https://www.therookies.co/u/elhabana">The Rookies ↗</a>.</p></noscript>
-    </section>
-    <section class="section-shell order-section" id="encargo" aria-labelledby="order-title">
-      <div class="contact-intro">
-        <p class="eyebrow">04 / PÍDEME UN TRABAJO</p>
-        <h2 id="order-title">Cuéntame tu<br><em>proyecto.</em></h2>
-        <p class="contact-lead">Vídeo, 3D, web o un juego: dime qué necesitas y te respondo.</p>
-      </div>
-      <form class="contact-console order-form" id="pedido-form" method="post" aria-labelledby="order-form-title">
-        <div class="contact-console-head"><span><i class="status-dot"></i> NUEVO ENCARGO</span><span>PEDIDOS / HABANA</span></div>
-        <h3 id="order-form-title">Pídeme un trabajo</h3>
-        <div class="order-fields">
-          <p class="order-field"><label for="pedido-nombre">Nombre</label><input id="pedido-nombre" name="nombre" type="text" autocomplete="name" required maxlength="100"></p>
-          <p class="order-field"><label for="pedido-contacto">Cómo te contesto <small>(email, Discord…)</small></label><input id="pedido-contacto" name="contacto" type="text" autocomplete="email" required maxlength="200"></p>
-          <p class="order-field"><label for="pedido-tipo">Tipo de trabajo</label><select id="pedido-tipo" name="tipo" required><option value="" selected disabled>Elige uno</option><option value="video">Vídeo</option><option value="3d">3D</option><option value="web">Web</option><option value="juego">Juego</option><option value="otro">Otro</option></select></p>
-          <p class="order-field"><label for="pedido-presupuesto">Presupuesto <small>(opcional)</small></label><input id="pedido-presupuesto" name="presupuesto" type="text" maxlength="100" placeholder="Ej.: 300 €"></p>
-          <p class="order-field order-field-wide"><label for="pedido-descripcion">¿Qué necesitas?</label><textarea id="pedido-descripcion" name="descripcion" rows="4" required minlength="20" maxlength="2000" aria-describedby="pedido-ayuda"></textarea><small class="order-hint" id="pedido-ayuda">Entre 20 y 2000 caracteres. <span id="pedido-cuenta">0 / 2000</span></small></p>
-          <div class="order-trap" aria-hidden="true"><label for="pedido-web">No rellenes este campo</label><input id="pedido-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
-        </div>
-        <p class="order-privacy">Solo uso estos datos para responderte.</p>
-        <div class="contact-console-foot"><button type="submit" class="contact-primary" id="pedido-enviar"><span>Enviar pedido</span><span aria-hidden="true">↗</span></button><p class="order-status" id="pedido-estado" role="status" tabindex="-1"></p></div>
-        <noscript><p class="order-status">El formulario necesita JavaScript. Mientras tanto, escríbeme desde <a href="#contacto">Contacto</a>.</p></noscript>
-      </form>
-    </section>
-    <section class="section-shell contact-section" id="contacto" aria-labelledby="contact-title">
-      <div class="contact-intro">
-        <p class="eyebrow">05 / SIGUIENTE MISIÓN</p>
-        <h2 id="contact-title">Lo siguiente<br>lo hacemos <em>juntos.</em></h2>
-        <p class="contact-lead">Elige cómo quieres empezar la conversación.</p>
-      </div>
-      <div class="contact-cat contact-genie" aria-hidden="true"><img draggable="false" src="assets/identity/gato-genio.webp" alt="" width="1080" height="1080" loading="lazy"></div>
-      <div class="contact-console">
-        <div class="contact-console-head"><span><i class="status-dot"></i> CANAL ABIERTO</span><span>CONTACTO / HABANA</span></div>
-        <h3>¿Qué tienes en mente?</h3>
-        <div class="contact-choices" role="group" aria-label="Elige un tema de conversación">
-          <button type="button" class="contact-choice" data-contact-choice data-contact-url="https://www.linkedin.com/in/cristianhabana/" data-contact-label="Hablemos por LinkedIn" data-reply="Cuéntame qué estás creando y en qué punto estás. Me interesan el gameplay, los sistemas y los retos multijugador." aria-pressed="true"><span>01</span><strong>Tengo una idea de juego</strong><span aria-hidden="true">↗</span></button>
-          <button type="button" class="contact-choice" data-contact-choice data-contact-url="mailto:habanaparner@gmail.com" data-contact-label="Escríbeme un email" data-reply="Si buscas a alguien para código, prototipos o creación visual, me encantará conocer el proyecto." aria-pressed="false"><span>02</span><strong>Quiero colaborar</strong><span aria-hidden="true">↗</span></button>
-          <button type="button" class="contact-choice" data-contact-choice data-contact-url="https://discord.gg/9k8ZbG4w9F" data-contact-label="Entrar en mi Discord" data-reply="Si te apetece saludar o charlar sobre juegos y creación, pásate por mi comunidad de Discord. ¡Nos vemos allí!" aria-pressed="false"><span>03</span><strong>Solo quiero saludar</strong><span aria-hidden="true">↗</span></button>
-        </div>
-        <div class="contact-response" aria-live="polite"><span class="contact-response-avatar contact-expressions" aria-hidden="true"><img draggable="false" class="is-active" src="assets/identity/gato-idea.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img draggable="false" src="assets/identity/gato-colaborar.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><img draggable="false" src="assets/identity/gato-saludar.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><p id="contact-reply">Cuéntame qué estás creando y en qué punto estás. Me interesan el gameplay, los sistemas y los retos multijugador.</p></div>
-        <div class="contact-console-foot"><a class="contact-primary" id="contact-primary" href="https://www.linkedin.com/in/cristianhabana/" target="_blank" rel="noopener noreferrer"><span id="contact-primary-label">Hablemos por LinkedIn</span><span aria-hidden="true">↗</span></a><div class="contact-other-links"><a href="https://github.com/elhabana" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.therookies.co/u/elhabana" target="_blank" rel="noopener noreferrer">The Rookies ↗</a></div></div>
-      </div>
-    </section>
-  </main>
-  <nav class="deck-nav" aria-label="Pantallas del portfolio"><a href="#inicio" aria-current="page"><span>01</span> Inicio</a><a href="#sobre-mi"><span>02</span> Sobre mí</a><a href="#proyectos"><span>03</span> Proyectos</a><a href="#encargo"><span>04</span> Encargo</a><a href="#contacto"><span>05</span> Contacto</a></nav>
-  <div class="deck-arrows"><button type="button" id="screen-prev" aria-label="Pantalla anterior">←</button><button type="button" id="screen-next" aria-label="Pantalla siguiente">→</button></div>
-  <dialog id="video-dialog" aria-labelledby="video-title"><div class="dialog-header"><p class="dialog-title"><span class="dialog-eyebrow"><span class="status-dot"></span> GAMEPLAY ·</span> <span id="video-title">Gameplay</span></p><button type="button" class="close-dialog" aria-label="Cerrar vídeo"><span aria-hidden="true">×</span></button></div><div id="video-container"></div><p class="dialog-links"><span id="video-project-links"></span><a id="video-original" href="https://www.therookies.co/u/elhabana">Ver en su plataforma ↗</a></p></dialog>
+<body data-e="inicio">
+<header><b><img src="img/habana.webp" alt="">Cristian Rivero Llácer</b><button type="button" id="mov"></button></header>
+<main>
+  <div class="cuarto"></div><div class="focal"></div><div class="focal velo"></div><div class="focal velo aire"></div><div class="peldanos"></div>
+  <div class="foco"></div>
+  <div class="suelo"><canvas class="sombra" width="900" height="1000"></canvas></div>
+  <div class="gato"><span class="haz"></span><i></i><canvas width="900" height="1000" role="img" aria-label="El Gato de Habana, que mira hacia lo que señalas"></canvas><span class="pulso"></span></div>
+  <section class="e" id="e-inicio" tabindex="-1" aria-label="Menú principal">
+    <button type="button" class="obj" data-a="proyectos" data-c="#a9d8f2" style="--x:700;--k:0"><span class="flota"><img src="img/t_proyectos.webp" alt=""><span class="pie"><strong>Proyectos</strong><small>Juegos, 3D y animación</small></span></span></button>
+    <button type="button" class="obj" data-a="encargo" data-c="#a9d8f2" style="--x:1070;--k:1"><span class="flota"><img src="img/t_encargos.webp" alt=""><span class="pie"><strong>Encargos</strong><small>Vídeo, 3D, web o un juego</small></span></span></button>
+    <button type="button" class="obj" data-a="sobre" data-c="#a9d8f2" style="--x:1440;--k:2"><span class="flota"><img src="img/t_sobre.webp" alt=""><span class="pie"><strong>Sobre mí</strong><small>Quién hay detrás del Gato</small></span></span></button>
+    <div class="saludo">
+      <div class="noti"><img src="img/p_sobre.webp" alt=""><div><span class="de"><span class="nuevo">Mensaje nuevo</span><i>ahora</i></span><h1>Hola, soy Habana.</h1><p>Hago videojuegos con código, curiosidad y un poco de carácter.</p></div></div>
+    </div>
+  </section>
+  <section class="e" id="e-proyectos" aria-label="Proyectos"><h2 class="titulo">Proyectos</h2><div class="lado i"></div><div class="noti dos"><div><span class="de">Un-Credibles<i>en desarrollo</i></span></div></div><div class="lado d"></div></section>
+  <section class="e" id="e-ficha" aria-labelledby="f-titulo"><div class="panel"><div class="marco"></div><div class="datos"><h2 id="f-titulo"></h2><p class="clase"></p><p class="cuenta"></p><div class="enl"></div></div></div></section>
+  <section class="e mitad" id="e-encargo"><h2>Pídeme un trabajo</h2><p>Dime qué necesitas y te respondo.</p><div class="tipos" role="group" aria-label="Tipo de trabajo"></div>
+    <form class="pedido" aria-label="Pídeme un trabajo">
+      <label>Nombre<input name="nombre" autocomplete="name" required maxlength="100"></label>
+      <label>Cómo te contesto<input name="contacto" autocomplete="email" required maxlength="200" placeholder="Email, Discord…"></label>
+      <label class="todo">¿Qué necesitas?<textarea name="descripcion" required minlength="20" maxlength="2000" aria-describedby="cuenta"></textarea><small id="cuenta">Entre 20 y 2000 caracteres</small></label>
+      <label class="todo">Presupuesto (opcional)<input name="presupuesto" maxlength="100" placeholder="Ej.: 300 €"></label>
+      <div class="trampa" aria-hidden="true"><label>No rellenes este campo<input name="web" tabindex="-1" autocomplete="off"></label></div>
+      <div class="todo fin"><button type="submit">Enviar pedido</button><p role="status">Solo uso estos datos para responderte.</p></div>
+    </form></section>
+  <section class="e mitad iz" id="e-sobre"><h2>Código, juego y carácter.</h2><div class="yo"><img src="img/habana.webp" alt="Cristian Rivero Llácer"><p>Cristian Rivero Llácer, «Habana». Valencia, España.</p></div>
+    <p>Soy desarrollador de videojuegos. Me gusta convertir una mecánica en una experiencia que apetece repetir.</p>
+    <div class="enl"><a href="#ficha-demo-reel">Demo reel</a><a href="https://github.com/elhabana">GitHub</a><a href="https://www.linkedin.com/in/cristianhabana/">LinkedIn</a><a href="https://www.therookies.co/u/elhabana">The Rookies</a></div>
+    <p class="ia">Modelo 3D generado con IA de Tencent y modificado después con IA.</p></section>
+  <button type="button" class="volver">Volver al menú</button>
+  <nav class="barra" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#encargo">Encargos</a><a href="#sobre">Sobre mí</a></nav>
+</main>
+<script src="gato/datos.js"></script>
+<script src="maquina.js"></script>
+<script src="gato/rutina_datos.js"></script>
+<script src="rutina.js"></script>
+<script src="gato/gestos.js"></script>
+<script src="gestos.js"></script>
+<script src="gesto67.js"></script>
+<script>
+{
+const FILAS = 3;            // 3 cuando estén grabadas las miradas de arriba y abajo
+const web = 'https://elhabana.github.io/', raiz = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const sitio = { inicio:'max(calc(var(--sx) + var(--w)*.224),18svh)', proyectos:'50%', encargo:'27%', sobre:'74%', ficha:'19%' };
+const proyectos = [['BatPad','batpad','#2fbf5b'],['Roller Hunter','roller-hunter','#e2473c'],['Finger Run','finger-run','#7cc552'],['FPS Online','fps-online','#25b8d8'],
+  ['Animación 2D','animation','#d98b3f'],['Poses 3D','poses-3d','#d23fd0'],['Un ático con historia','attic','#3f9a63'],['Del 3D al paintover','paintover','#2f86e0']];
+proyectos.forEach(([n,img,c],k) => $(k < 4 ? '.lado.i' : '.lado.d').insertAdjacentHTML('beforeend', `<a class="p" href="#ficha-${img}" data-c="${c}"><img data-src="img/${img}.webp" alt=""><span>${n}</span></a>`));
+for (const [v,n,d,c] of [['video','Vídeo','Montaje y animación','#e2473c'],['3d','3D','Modelos y escenas','#25b8d8'],['web','Web','Páginas a medida','#7cc552'],['juego','Juego','Unity y C#','#a883e8'],['otro','Otra cosa','Cuéntamela','#a9d8f2']])
+  $('.tipos').insertAdjacentHTML('beforeend', `<button type="button" data-v="${v}" data-c="${c}" aria-pressed="false"><strong>${n}</strong><span>${d}</span></button>`);
+// Textos y enlaces de trabajos.json (la web publicada)
+const rookies = n => `https://www.therookies.co/projects/${n}`, codigo = n => `https://github.com/elhabana/${n}_REPO`, tubo = v => `https://www.youtube-nocookie.com/embed/${v}`;
+const FICHAS = {
+  'batpad': { clase:'Mando móvil · Web', cuenta:'Con Fausto Piquioni: escaneas un QR y tu móvil es el mando.', rotulo:'Ver vídeo', video:'https://rookies-production.s3-accelerate.amazonaws.com/elhabana/2026-11-20/633466/WhatsApp+Video+2026-11-20+at+04-elhabana.04.52.mp4', ver:rookies(107811) },
+  'roller-hunter': { clase:'Shooter roguelike', cuenta:'Patinaje y combate en tercera persona, con hordas y progresión roguelike.', video:tubo('5AoCKrsbO0U'), codigo:codigo('RollerHunter'), ver:rookies(100977) },
+  'finger-run': { clase:'Arcade 2D', cuenta:'Un endless runner para esquivar, sobrevivir y superar tu última marca.', video:'https://player.vimeo.com/video/1165044149', codigo:codigo('FINGERRUN'), ver:rookies(95465) },
+  'fps-online': { clase:'Multijugador', cuenta:'Prototipo de combate online con sincronización de jugadores y disparos hitscan.', video:tubo('CwL49L6E-d4'), codigo:codigo('FPSONLINE'), ver:rookies(96706) },
+  'animation': { clase:'Animación 2D', titulo:'Animación en plano 2D', cuenta:'Assets de Photoshop con rigging e IK dentro de Unity.', rotulo:'Ver animación', video:'https://player.vimeo.com/video/1159716161', ver:rookies(94204) },
+  'poses-3d': { clase:'Animación · Blender', titulo:'Poses y animación 3D', cuenta:'Poses y ciclos de caminar en Blender para trabajar el equilibrio, el peso y la silueta.', rotulo:'Ver animación', video:'https://d3stdg5so273ei.cloudfront.net/elhabana/2026-03-03/181833/WALKCYCLE-Perf-elhabana.gif', ver:rookies(95687) },
+  'attic': { clase:'Entorno 3D', cuenta:'Iluminación cálida, composición y materiales para crear una atmósfera acogedora y envejecida.', rotulo:'Ver vídeo', video:tubo('fStXndvBj_Y'), ver:rookies(98989) },
+  'paintover': { clase:'Blender · Photoshop', cuenta:'Modelado y composición en Blender, refinados después con pintura digital.', ver:rookies(92294) },
+  'demo-reel': { clase:'Vídeo', titulo:'Demo reel', cuenta:'Una selección de mis trabajos.', color:'#8b7cf0', padre:'sobre', video:tubo('BUiMXoATEhk'), ver:'https://www.youtube.com/watch?v=BUiMXoATEhk' },
+};
+const padre = () => FICHAS[abierta]?.padre ?? 'proyectos', vuelta = () => padre() === 'sobre' ? 'Volver a Sobre mí' : 'Volver a proyectos';
+let abierta = ''; // proyecto que se ve, o el último visto
+function ficha(id){
+  const f = FICHAS[id], [n,,c] = proyectos.find(p => p[1] === id) ?? [f.titulo,,f.color], rotulo = f.rotulo ?? 'Ver gameplay', titulo = f.titulo ?? n, marco = $('.marco'); abierta = id;
+  $('#e-ficha').style.setProperty('--c', c); $('#f-titulo').textContent = titulo; $('.datos .clase').textContent = f.clase; $('.datos .cuenta').textContent = f.cuenta;
+  const pon = () => { // el vídeo no se pide a nadie hasta pulsar
+    $('.ver')?.remove(); marco.insertAdjacentHTML('beforeend', '<p class="espera" role="status">Cargando…</p>' + (/\.gif$/.test(f.video) ? `<img tabindex="-1" src="${f.video}" alt="${titulo}, en movimiento">` : /\.mp4$/.test(f.video) ? `<video src="${f.video}" controls autoplay playsinline aria-label="Vídeo de ${titulo}"></video>`
+      : `<iframe src="${f.video}?autoplay=1&transparent=0" title="Vídeo de ${titulo}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`));
+    const v = marco.lastChild, sale = () => { if (v.isConnected) { v.classList.remove('tapado'); while (marco.firstChild !== v) marco.firstChild.remove(); } };
+    v.classList.add('tapado'); v.onload = v.onloadeddata = v.onerror = sale; setTimeout(sale, 8000); v.focus({ preventScroll:true }); }; // la portada se queda hasta que el reproductor está listo
+  $('.datos .enl').innerHTML = (f.codigo ? `<a href="${f.codigo}" target="_blank" rel="noopener">Código</a>` : '') + `<a href="${f.ver}" target="_blank" rel="noopener">${f.padre ? 'Ver en YouTube' : 'Ver en The Rookies'}</a><a class="atras" href="#${padre()}">${vuelta()}</a>`;
+  if (f.padre) return pon(); // el demo reel no tiene portada: se abre ya puesto
+  marco.innerHTML = `<img class="fondo" src="img/${id}.webp" alt=""><img src="img/${id}.webp" alt="Portada de ${titulo}">` + (f.video ? `<button type="button" class="ver" data-c="${c}" aria-label="${rotulo} de ${titulo}"><span>▶ ${rotulo}</span></button>` : '');
+  if (f.video) $('.ver').onclick = pon;
+}
+// El mismo envío que la web publicada. Fuera de ella (esta maqueta) no se manda nada.
+const pedido = $('.pedido'), estado = $('.fin p'), PEDIDOS = 'https://studioos-usuarios.habanaparner.workers.dev/pedidos'; let tipo = '';
+const dice = (k,s) => { estado.dataset.k = k; estado.textContent = s; };
+const pide = b => { tipo = b?.dataset.v ?? ''; $('#e-encargo').classList.toggle('pide', !!b); $$('.tipos button').forEach(o => o.setAttribute('aria-pressed', o === b)); if (b) { pedido.style.setProperty('--c', b.dataset.c); dice('', 'Solo uso estos datos para responderte.'); } };
+$$('.tipos button').forEach(b => b.onclick = () => { const nuevo = !tipo; pide(b); if (nuevo) pedido.elements.nombre.focus({ preventScroll:true }); });
+pedido.elements.descripcion.oninput = e => { e.target.setCustomValidity(''); $('#cuenta').textContent = `${e.target.value.length} / 2000`; };
+pedido.onsubmit = async e => {
+  e.preventDefault(); const f = pedido.elements, d = f.descripcion;
+  d.setCustomValidity(d.value.trim().length < 20 ? 'Cuéntame un poco más: al menos 20 caracteres.' : ''); if (!pedido.reportValidity()) return;
+  if (location.origin + '/' !== web) return dice('bien', 'Maqueta: el formulario está bien, pero no se ha enviado nada.');
+  const datos = { tipo }; for (const n of ['nombre','contacto','descripcion','presupuesto','web']) datos[n] = f[n].value.trim();
+  const boton = $('.fin button'); boton.disabled = true; dice('', 'Enviando…');
+  try {
+    const r = await fetch(PEDIDOS, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(datos), signal:AbortSignal.timeout(15000) }), v = await r.json().catch(() => ({}));
+    if (r.status === 201 && v.ok) { pedido.reset(); $('#cuenta').textContent = '0 / 2000'; dice('bien', '¡Recibido! Te respondo lo antes posible.'); }
+    else dice('mal', typeof v.error === 'string' && v.error ? v.error : `No se ha podido enviar (error ${r.status}). Inténtalo de nuevo en un rato.`);
+  } catch { dice('mal', 'Ahora mismo no llega el pedido. Inténtalo más tarde o escríbeme por LinkedIn.'); } finally { boton.disabled = false; }
+};
+// punto de la habitación al que se acerca al entrar en cada portal
+const centro = { proyectos:['42%','28%'], encargo:['64%','40%'], sobre:['85%','56%'] };
+$$('[data-c]').forEach(a => a.style.setProperty('--c', a.dataset.c));
+
+const lienzo = $('.gato canvas'), tinta = lienzo.getContext('2d'), fotos = {};
+let x = 4, y = 1, mx = 4, my = 1, col = 4, fila = 1, puesta = '', reloj = 0, antes = 0, elegido = null, vivo = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = window.GATO, gato = maquinaGato(G), sombra = $('.sombra'), ancho = matchMedia('(min-width:821px)');
+const paneles = $$('.obj'), enMenu = () => document.body.dataset.e === 'inicio' && ancho.matches;
+// [x, ancho] de los tres paneles según el elegido: hueco a la izquierda para el Gato, a pasos enteros del andar (226 px) para que no patine
+const TALLA = 0.84, enPantalla = x => 430 + (x-430)*TALLA; // la máquina cuenta en px del Gato a tamaño 1
+const HUECO = [[[652,325],[1040,325],[1420,325]], [[640,300],[1221,300],[1545,290]], [[640,245],[900,245],[1411,400]]];
+const junto = k => k === null ? 430 : 430 + (HUECO[k][k][0] - G.hombro*TALLA + 6 - 430)/TALLA; // 6 px metido: es lo que cede el panel
+const focal = $$('.focal'); let fx = null; // centro del foco, entre el Gato y el panel
+const aparta = k => { fx = k === null ? null : HUECO[k][k][0] + HUECO[k][k][1]/2 - 60; focal.forEach(l => { l.classList.toggle('da', fx !== null); if (fx !== null) { l.style.setProperty('--fx', fx); l.style.setProperty('--velo', +(k === 2)); } }); paneles[2].classList.toggle('luz', k === 2); $('.peldanos').classList.toggle('da', k === 2); paneles.forEach((p,j) => { const [a,b] = k === null ? [700+370*j,325] : HUECO[k][j]; p.style.setProperty('--x',a); p.style.setProperty('--an',b); p.classList.toggle('va', j === k); }); };
+// G141: rutina del inicio. Sus fotos se bajan al final; hasta entonces no hace nada
+const rut = rutinaGato(window.RUTINA, G.mete); let curiosea = false;
+const enInicio = () => document.body.dataset.e === 'inicio', deRutina = Object.keys(window.RUTINA.n), deAncho = e => /^(toque|pie_mira[12])$/.test(e); // en ordenador no se agacha: esas fotos ni se bajan
+const nombre = () => rut.activa ? `${rut.e}_${window.RUTINA.f[rut.e]?.[rut.i] ?? rut.i}` : `${gato.dir < 0 && G.estados[gato.e+'_i'] ? gato.e+'_i' : gato.e}_${gato.i}`;
+const pasea = {}; // fotos reales de los estados
+const baja = (e,i) => { const f = new Image(), t = new Image(), n = e+'_'+i; f.src = `gato/${n}.webp`; const con = ancho.matches && !e.endsWith('_i') && (deRutina.includes(e) ? e === 'baja' : !G.sombras[e] || G.sombras[e][i] === i); if (con) t.src = `gato/s_${n}.webp`; f.sombra = t;
+  return Promise.all([f.decode(), con ? t.decode().catch(() => { f.sombra = null; }) : f.sombra = null]).then(() => { pasea[n] = f; pinta(); }, () => {}); };
+const tanda = es => Promise.all(es.flatMap(e => (window.RUTINA.f[e] ?? [...Array(G.estados[e].n).keys()]).map(i => pasea[e+'_'+i] ?? baja(e,i))));
+const imagenes = () => $$('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); // las de Proyectos no hacen falta para el menú
+// G140: un gesto por sección. En móvil, el recorte de arriba de cada foto (m_)
+const GESTO = { proyectos:'proy', encargo:'enc', sobre:'sobre' }, O = window.GESTOS, gesto = maquinaGesto(O), emotes = {}, pedidas = {};
+let estrena = true, fija = !vivo, quiere67 = false, senala = false, ocupado = false, callado = 0; // fija: foto quieta; ocupado: manda el gesto y no la mirada; callado: ms sin señalar nada
+const primera = e => `${e}_${O[e].entra[0][0]}`, suyo = () => GESTO[document.body.dataset.e], fichero = n => (ancho.matches ? '' : 'm_') + n;
+const susFotos = e => [...new Set([...O[e].entra, ...O[e].bucle ?? []].map(([i]) => `${e}_${i}`))], tiene = e => susFotos(e).every(n => emotes[fichero(n)]);
+const trae = n => { const a = fichero(n); return pedidas[a] ??= (() => { const f = new Image(); f.src = `gato/${a}.webp`; return f.decode().then(() => { emotes[a] = f; pinta(); }, () => { delete pedidas[a]; }); })(); };
+async function prepara(){ // solo lo de esta sección, y nada más si te vas
+  const e = suyo(), sigue = () => vivo && suyo() === e; if (!e) return;
+  if (!vivo) return trae(e+'_'+(O.ENTRADA-1));
+  if (!ancho.matches) await trae(primera(e));
+  if (sigue()) await Promise.all(susFotos(e).map(trae));
+  if (sigue() && e === 'proy') await Promise.all(susFotos('seis').map(trae));
+}
+const gestual = () => { const e = suyo(); return e && (fija ? e+'_'+(O.ENTRADA-1) : gesto.foto ?? (!ancho.matches && primera(e))); };
+function gesticula(ms){
+  const e = suyo(), movil = !ancho.matches; if (!e || !vivo || !tiene(e)) return;
+  const mandaba = ocupado;
+  if (fija) { fija = estrena = false; gesto.coloca(e); alMedio(); }
+  else if (gesto.quieto) {
+    callado = senala ? 0 : callado + ms;
+    if ((estrena || quiere67 || callado >= 1500) && (alMedio() || movil)) { if (quiere67) gesto.seis(); else gesto.empieza(e); estrena = quiere67 = false; callado = 0; }
+  } else { gesto.avanza(ms); if (!movil && senala && gesto.modo === 'bucle' && gesto.aguanta >= 1200) gesto.suelta(); }
+  ocupado = !gesto.quieto || estrena || quiere67 || callado >= 1500;
+  if (mandaba && !ocupado && elegido) alCentro(elegido);
+  pinta();
+}
+
+function pinta(){
+  const n = nombre(), real = enInicio() && (rut.activa || gato.e !== 'reposo') && pasea[n], quieto = !enMenu() || gato.e === 'reposo' || gato.e === 'apoyado';
+  if (rut.activa && !real) return;
+  if (enMenu() && G.real && gato.e !== 'reposo' && !real && puesta) return; // foto que falta: se queda la anterior
+  const q = gestual(), emote = q && emotes[fichero(q)], f = real || emote || fotos[suyo() && !ancho.matches ? '1_4' : fila+'_'+(quieto ? col : gato.dir > 0 ? 8 : 0)]; if (!f) return;
+  const gira = real && !rut.activa && gato.dir < 0 && !n.includes('_i_'), clave = !!pasea.reposo_0 + f.src + gira + refleja() + ventana() + '_' + enfoca(); if (puesta === clave) return; puesta = clave;
+  tinta.clearRect(0,0,900,1000); tinta.save(); if (gira) { tinta.translate(900,0); tinta.scale(-1,1); } tinta.drawImage(f,0,0,900,emote && !ancho.matches ? 540 : 1000);
+  const v = ventana(), a = enfoca(), pared = (1-v)*(1-a), baña = (modo, color, alfa) => { if (alfa <= 0) return; tinta.globalCompositeOperation = modo; tinta.globalAlpha = alfa; tinta.fillStyle = color; tinta.fillRect(0,0,900,1000); };
+  if (pared || a) { baña('multiply', '#a3aecb', pared); if (a) { const c = tinta.createLinearGradient(0,40,0,960); c.addColorStop(0,'#fffaf0ff'); c.addColorStop(.42,'#fffaf088'); c.addColorStop(1,'#fffaf018'); baña('overlay', c, .8*a); } tinta.globalCompositeOperation = 'destination-in'; tinta.globalAlpha = 1; tinta.drawImage(f,0,0,900,1000); }
+  sombra.style.opacity = (.55+.45*v)*(1-.8*a); lienzo.parentNode.style.setProperty('--a', a); tinta.restore();
+  if (refleja()) { // luz fría de la tarjeta sobre gorra y hombros, solo dentro de la silueta
+    const l = tinta.createLinearGradient(0,60,0,520); l.addColorStop(0,'#a9d8f224'); l.addColorStop(1,'#a9d8f200');
+    tinta.save(); tinta.globalCompositeOperation = 'source-atop'; tinta.globalAlpha = refleja(); tinta.fillStyle = l; tinta.fillRect(0,0,900,1000); tinta.restore();
+  }
+  lienzo.dataset.foto = emote ? q : n; // lo lee previa120.mjs
+  // en lienzo y a la vez que el Gato: con <img> la sombra llegaba tarde
+  const base = pasea.reposo_0?.sombra, s = rut.activa && real ? f.sombra ?? (rut.e.startsWith('cu_') ? pasea['baja_'+window.RUTINA.f.baja.at(-1)]?.sombra : base) ?? base : real ? pasea[gato.sombra]?.sombra ?? f.sombra : base ?? fotos['1_4']; sombra.classList.toggle('real', !!(real || base)); sombra.width = 900; sombra.height = real || base ? 500 : 1000; if (s) sombra.getContext('2d').drawImage(s,0,0,900,sombra.height);
+}
+const ventana = () => { if (!enMenu()) return 1; const d = Math.max(0, Math.abs(enPantalla(gato.x)-480)-80); return Math.round(20*Math.max(0, 1-d/300))/20; };
+const enfoca = () => fx === null || !enMenu() || !ancho.matches ? 0 : Math.round(20*Math.min(1, Math.max(0, (440-Math.abs(enPantalla(gato.x)-fx))/160)))/20;
+const refleja = () => document.body.classList.contains('avisado') && enMenu() ? Math.round(10*Math.max(0,1-Math.abs(enPantalla(gato.x)-430)/350))/10 : 0;
+$('.saludo .noti').insertAdjacentHTML('afterbegin', Array.from({ length:9 }, (_,k) => `<i class="capa" aria-hidden="true" style="--n:${9-k}"></i>`).join(''));
+function avisa(){ // la tarjeta sale de la pantalla del móvil y ya no se va
+  if (document.body.classList.contains('avisado')) return;
+  const p = G.pantalla?.movil_0, n = $('.saludo .noti');
+  if (p && enMenu()) { const r = lienzo.getBoundingClientRect(), q = n.getBoundingClientRect(); n.style.setProperty('--dx', `${r.left+r.width*p[0]/900-q.left-q.width/2}px`); n.style.setProperty('--dy', `${r.top+r.height*p[1]/1000-q.top-q.height/2}px`); }
+  document.body.classList.add('avisado');
+}
+setTimeout(avisa, 7000); // pase lo que pase, el saludo se ve
+let listo = false; // la secuencia espera a sus fotos, 4 s como mucho; elegir una opción no espera
+setTimeout(() => { listo = true; }, 4000);
+async function descarga(){ // primero una foto; luego lo que se ve; lo demás, después
+  await baja(gato.e,gato.i); await tanda(['vibra','saca','movil','guarda']); listo = true;
+  if (ancho.matches) { await tanda(['reposo','sale','anda','sale_i','anda_i'].filter(e => G.estados[e])); /* _i: hacia la izquierda, con la luz de la ventana en su sitio */ await tanda(['llega','apoyado']); }
+  await tanda(ancho.matches ? ['parpam','alza','parpa'] : ['parpam','alza']); imagenes();
+  await tanda(['reposo', ...deRutina.filter(e => ancho.matches ? deAncho(e) : e !== 'cu_lado')]); curiosea = true;
+  for (const f of ancho.matches ? [1,0,2] : [1]) await Promise.all(Array.from({ length:9 }, (_,c) => fotos[f+'_'+c] ?? carga(f,c)));
+}
+const situa = () => { document.body.classList.toggle('mirando', document.body.dataset.e === 'inicio' && !rut.activa && ['movil','parpam','alza'].includes(gato.e)); paneles.forEach((p,j) => p.classList.toggle('toca', enMenu() && j === gato.k && gato.apoya)); if (gato.visto !== false) avisa(); if (enMenu()) raiz.style.setProperty('--gx', `calc(var(--sx) + var(--w)*${enPantalla(gato.x)/1920})`); pinta(); };
+// si estaba quieto sale ya, sin acabar la foto
+function ve(k){ if (!enMenu()) return; aparta(k); if (vivo) { const iba = rut.activa; if (k !== null) rut.corta(); if (gato.meta.k !== k && ['reposo','apoyado','vibra','movil','parpam','alza'].includes(gato.e)) resto = gato.ms; gato.ir(k, junto(k)); if (iba && !rut.activa) devuelve(); } else { gato.coloca(k, junto(k)); situa(); } }
+let ayer = 0, resto = 0, falta = 0; // falta: ms esperando una foto que aún no ha bajado
+const alMedio = () => { mx = 4; my = 1; if (!reloj && (x !== 4 || y !== 1)) { antes = performance.now(); reloj = requestAnimationFrame(paso); } return col === 4 && fila === 1; };
+const centra = () => gato.e === 'reposo' && !!gato.meta && gato.meta.k !== gato.k && !alMedio(); // true mientras vuelve al centro
+let restoR = 0, faltaR = 0;
+const devuelve = () => { if (rut.sale !== null && ['movil','alza'].includes(gato.modo)) { gato.desde(rut.sale, rut.metiendo); resto = 0; } situa(); };
+function curioso(ms){ // true: esta vez manda la rutina y la otra máquina espera
+  if (!vivo || !enInicio()) return false;
+  if (!rut.activa) { if (!curiosea || elegido || gato.modo !== 'movil' || gato.meta.k !== null || !rut.espera(ms, ancho.matches)) return false; restoR = 0; situa(); return true; }
+  restoR += ms; let da = false; for (let m; rut.activa && restoR >= (m = rut.ms);) { restoR -= m; rut.paso(); da = true; }
+  if (!rut.activa) devuelve(); else if (da) situa(); return true;
+}
+requestAnimationFrame(function late(t){
+  const manda = curioso(Math.max(0, Math.min(t-ayer,100)));
+  if (vivo && !manda && (enMenu() || enInicio() && curiosea) && (listo || gato.modo !== 'vibra' || gato.meta.k !== null) && !centra() && (pasea[nombre()] || (falta += t-ayer) > 1500)) { falta = 0; resto += Math.min(t-ayer,100); let da = false; for (let ms; resto >= (ms = gato.ms ?? G.ms[gato.e] ?? 70) && (!da || pasea[nombre()]);) { resto -= ms; gato.paso(); da = true; } if (da) situa(); } // pantalla lenta: salta fotos, no anda más despacio
+  gesticula(Math.min(t-ayer,100)); ayer = t; requestAnimationFrame(late);
+});
+const carga = (f,c) => { const i = new Image(); i.src = `gato/g_${f}_${c}.webp`; return i.decode().then(() => { fotos[f+'_'+c] = i; pinta(); }, () => {}); };
+const cerca = (a,v) => Math.abs(v-a) > .62 ? Math.round(v) : a;
+function paso(t){
+  const a = vivo ? 1 - Math.exp(-Math.min(Math.max(t-antes,0),50)/130) : 1; antes = t; x += (mx-x)*a; y += (my-y)*a;
+  const fin = Math.abs(mx-x)+Math.abs(my-y) < .01; if (fin) { x = mx; y = my; }
+  col = cerca(col,x); fila = cerca(fila,y); pinta(); reloj = fin ? 0 : requestAnimationFrame(paso);
+}
+const sobreGato = e => { if (!vivo || !curiosea || !enInicio() || e.target.closest?.('button,a,.noti')) return false; const r = lienzo.getBoundingClientRect(), h = Math.min(r.height, r.width/.9), w = h*.9; return Math.abs(e.clientX-r.left-r.width/2) < w*.24 && e.clientY > r.bottom-h*(/^(baja|cu_)/.test(rut.activa ? rut.e : '') ? .72 : .94) && e.clientY < r.bottom; };
+addEventListener('pointerdown', e => {
+  if (!vivo || !curiosea || !enInicio()) return; const k = paneles.indexOf(e.target.closest?.('.obj'));
+  if (sobreGato(e)) { if (!rut.toca()) { if (!rut.activa && gato.atiende()) resto = 0; rut.distrae(); } situa(); } // G172: con la rutina en marcha la otra máquina espera parada; guardando, el toque no hace nada
+  else if (k >= 0 && !ancho.matches) { if (gato.modo === 'movil') { rut.panel(k); restoR = 1e3; } }
+  else rut.distrae();
+});
+function mira(px,py){
+  if (ocupado) return;
+  const r = lienzo.getBoundingClientRect(), t = n => Math.max(-1,Math.min(1,n));
+  mx = 4 + 4*t((px-r.left-r.width/2)/(innerWidth*.34)); my = FILAS === 3 ? 1 + t((py-r.top-r.height*.28)/(innerHeight*.33)) : 1;
+  if (document.body.dataset.e === 'ficha') { if (ancho.matches) mx = Math.max(mx, 6.6); else { mx = 3; my = 2; } } // en la ficha nunca deja de mirar al panel
+  if (!reloj) { antes = performance.now(); reloj = requestAnimationFrame(paso); }
+}
+const alPanel = () => { if (document.body.dataset.e === 'ficha') alCentro($('.marco')); };
+const alCentro = b => { const r = b.getBoundingClientRect(); mira(r.left+Math.min(r.width/2,220), r.top+r.height/2); };
+let suelta = 0, espera = 0;
+const soltar = () => { suelta ||= setTimeout(() => elige(null), 220); }; // margen para cruzar de un panel a otro sin parpadeo
+function elige(b){
+  clearTimeout(suelta); suelta = 0; if (!b) senala = false;
+  if (b === elegido) return; elegido?.classList.remove('on'); elegido = b; b?.classList.add('on');
+  clearTimeout(espera); const k = paneles.indexOf(b); if (k >= 0) { if (vivo) espera = setTimeout(ve, 180, k); else ve(k); }
+  else if (!b && G.estados.movil && enMenu()) { if (vivo) espera = setTimeout(ve, 700, null); else ve(null); } // sin nada elegido, vuelve a su sitio
+  raiz.style.setProperty('--luz', b?.dataset.c ?? '#8d9097'); if (b) alCentro(b);
+}
+const opciones = () => $$('.e.ya :is(button,a)');
+const dedos = conecta67({ seccion:$('#e-proyectos'), puede:() => vivo && !fija && suyo() === 'proy' && tiene('proy') && tiene('seis'), movil:() => !ancho.matches, lanza:() => { if (gesto.quieto) quiere67 = true; else gesto.seis(); } });
+let solo = false; // el foco lo pone la página, no el visitante
+const viejos = new Map([['sobre-mi','sobre'], ['contacto','encargo'], ['reel','ficha-demo-reel'], ['un-credibles','proyectos']]); // enlaces de la web anterior
+function escena(n, foco){
+  n = viejos.get(n) ?? n;
+  const id = n.startsWith('ficha-') ? n.slice(6) : '', vuelve = document.body.dataset.e === 'ficha' && n === padre();
+  if (id) n = FICHAS[id] ? 'ficha' : 'proyectos'; else if (n === 'ficha' || !sitio[n]) n = 'inicio';
+  if (n === 'ficha') { ficha(id); [4,5,6,7,8].forEach(c => fotos['1_'+c] ?? carga(1,c)); if (!ancho.matches) [2,3,4].forEach(c => fotos['2_'+c] ?? carga(2,c)); } else $('.marco').replaceChildren(); // al salir se calla el vídeo
+  $('.volver').textContent = n === 'ficha' ? vuelta() : 'Volver al menú';
+  pide(null); rut.para(); elige(null); document.body.dataset.e = n; document.body.dataset.de = n === 'ficha' ? padre() : ''; if (n === 'proyectos') imagenes(); gesto.para(); dedos.olvida(); estrena = true; fija = !vivo; quiere67 = ocupado = false; callado = 0; prepara(); if (n !== 'inicio' && !fotos['1_4']) carga(1,4); raiz.style.setProperty('--gx', sitio[n]); if (centro[n]) { raiz.style.setProperty('--ox', centro[n][0]); raiz.style.setProperty('--oy', centro[n][1]); } $$('.e').forEach(e => e.classList.toggle('ya', e.id === "e-" + n)); scrollTo(0,0);
+  clearTimeout(espera); aparta(null); if (vivo && enMenu() && gato.visto === false) gato.empieza(); else if (n === 'inicio' || gato.visto !== false) gato.coloca(null); puesta = ''; situa();
+  if (foco) { solo = true; (n === 'inicio' ? $('#e-inicio') : vuelve && $(`.e a[href="#ficha-${abierta}"]`) || opciones()[0]).focus({ preventScroll:true, focusVisible:false }); solo = false; }
+  if (n === 'ficha') setTimeout(alPanel, vivo ? 780 : 0); // cuando ya está en su sitio
+  if (vivo && elegido) setTimeout(() => elegido && alCentro(elegido), 780);
+}
+$$('.obj').forEach(b => b.onclick = () => { ve(paneles.indexOf(b)); location.hash = b.dataset.a; });
+const atras = () => location.hash = document.body.dataset.e === 'ficha' ? padre() : 'inicio';
+$('.volver').onclick = atras;
+addEventListener('hashchange', () => escena(location.hash.slice(1), true));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!tipo) return atras(); const b = $(`.tipos [data-v="${tipo}"]`); pide(null); return b.focus(); } // primero cierra el formulario; lo escrito se queda
+  if (e.target.closest?.('input,textarea')) return; // las flechas mueven el cursor
+  const d = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key]; if (!d) return;
+  const o = opciones(), k = o.indexOf(elegido); e.preventDefault(); o[(Math.max(k, d < 0 ? 0 : -1) + d + o.length) % o.length].focus();
+});
+document.addEventListener('focusin', e => { const b = e.target.closest('.e.ya :is(button,a)'); if (b) { elige(b); senala = !solo; } });
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const b = e.target.closest?.('.e.ya :is(button,a)'); if (b) { elige(b); senala = true; } else { if (elegido) soltar(); else { if (!rut.activa) rut.distrae(); if (!rut.activa && gato.atiende?.()) resto = 0; mira(e.clientX,e.clientY); } } });
+document.addEventListener('pointerleave', soltar);
+document.addEventListener('focusout', e => { if (!e.relatedTarget) soltar(); });
+const mueve = () => { document.body.classList.toggle('vivo', vivo); $('#mov').textContent = vivo ? 'Quitar movimiento' : 'Activar movimiento'; };
+$('#mov').onclick = () => { rut.para(); vivo = !vivo; mueve(); if (!vivo) { fija = true; quiere67 = ocupado = false; gesto.para(); } prepara(); if (gato.meta && gato.meta.k !== null) gato.coloca(gato.meta.k, gato.meta.x); else if (vivo && enMenu()) gato.empieza?.(); else gato.coloca(null); situa(); }; mueve();
+ancho.addEventListener('change', () => { curiosea = false; escena(location.hash.slice(1)); descarga(); });
+escena(location.hash.slice(1)); descarga();
+}
+</script>
 </body>
 </html>
