@@ -209,6 +209,12 @@ body:not([data-e=inicio]) .cuarto{transform:scale(1.9);filter:brightness(.3) blu
 .marco{position:relative;flex:1;min-height:0;overflow:hidden;background:#050709;border-bottom:2px solid var(--c)}
 .marco img,.marco video,.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}.marco .fondo{object-fit:cover;filter:blur(26px) brightness(.45);transform:scale(1.15)}
 .marco .tapado{opacity:0}.espera{position:absolute;z-index:1;left:50%;bottom:22px;transform:translateX(-50%);padding:14px 24px;border-radius:99px;background:#0a0f16e6;color:#e8f1f8;font-size:16px}
+/* Estudios y herramientas, en el sitio del vídeo */
+.cv{position:absolute;inset:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:18px 24px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;align-content:safe center;background:radial-gradient(120% 90% at 20% 0,#12283a,#070b11 70%)}.cv:focus-visible{outline-offset:-6px}
+.cv h3{margin:0 0 10px;font-size:22px}.cv h4{margin:12px 0 6px;font-size:14px;font-weight:600;color:#9fc3da}.cv h3+h4{margin-top:0}.cv ol,.cv ul{margin:0;padding:0;list-style:none}
+.cv ol{display:grid;gap:18px;padding-left:18px;border-left:2px solid var(--c)}.cv ol li{display:grid;gap:3px}.cv small{font-size:13px;color:#9fc3da}.cv b{font-size:17px;line-height:1.25}.cv ol span{font-size:15px;color:#b9c6d2}
+.cv ul{display:flex;flex-wrap:wrap;gap:6px}.cv ul li{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:12px;background:#ffffff12;font-size:14px}.marco .cv img{position:static;width:28px;height:28px;padding:4px;border-radius:8px;background:#eef2f5}
+@media(max-width:820px){.marco:has(.cv){aspect-ratio:auto}.cv{position:static;grid-template-columns:minmax(0,1fr);padding:20px 18px}}
 .ver{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:22px}.ver span{padding:14px 24px;border-radius:99px;background:#f0f1f3;color:#0a0a0b;font-weight:600;box-shadow:0 8px 30px #000a}.ver:focus-visible{outline-offset:-6px}
 .datos{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:16px 22px 18px}.datos h2{font-size:clamp(24px,2.3vw,34px)}.datos p{font-size:16px;line-height:1.4}.datos .clase{font-size:14px;color:#b4b6bb}
 .datos .enl{grid-column:2;grid-row:1/4;justify-content:flex-end;max-width:300px}.datos .enl a{padding:11px 18px;white-space:nowrap;flex:none}@media(max-width:820px){.datos .enl{display:flex}}.datos .atras{display:none}
@@ -247,7 +253,7 @@ body:not([data-e=inicio]) .cuarto{transform:scale(1.9);filter:brightness(.3) blu
     </form></section>
   <section class="e mitad iz" id="e-sobre"><h2>Código, juego y carácter.</h2><div class="yo"><img src="img/habana.webp" alt="Cristian Rivero Llácer"><p>Cristian Rivero Llácer, «Habana». Valencia, España.</p></div>
     <p>Soy desarrollador de videojuegos. Me gusta convertir una mecánica en una experiencia que apetece repetir.</p>
-    <div class="enl"><a href="#ficha-demo-reel">Demo reel</a><a href="mailto:habanaparner@gmail.com">Email</a><a href="https://discord.gg/9k8ZbG4w9F">Discord</a><a href="https://github.com/elhabana">GitHub</a><a href="https://www.linkedin.com/in/cristianhabana/">LinkedIn</a><a href="https://www.therookies.co/u/elhabana">The Rookies</a></div>
+    <div class="enl"><a href="#ficha-demo-reel">Demo reel</a><a href="#ficha-estudios">Estudios y herramientas</a><a href="mailto:habanaparner@gmail.com">Email</a><a href="https://discord.gg/9k8ZbG4w9F">Discord</a><a href="https://github.com/elhabana">GitHub</a><a href="https://www.linkedin.com/in/cristianhabana/">LinkedIn</a><a href="https://www.therookies.co/u/elhabana">The Rookies</a></div>
     <p class="ia">Modelo 3D generado con IA de Tencent y modificado después con IA.</p></section>
   <button type="button" class="volver">Volver al menú</button>
   <nav class="barra" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#encargo">Encargos</a><a href="#sobre">Sobre mí</a></nav>
@@ -283,6 +289,14 @@ const FICHAS = {
   'demo-reel': { clase:'Vídeo', titulo:'Demo reel', cuenta:'Una selección de mis trabajos.', color:'#8b7cf0', padre:'sobre', video:tubo('BUiMXoATEhk'), ver:'https://www.youtube.com/watch?v=BUiMXoATEhk' },
 };
 const padre = () => FICHAS[abierta]?.padre ?? 'proyectos', vuelta = () => padre() === 'sobre' ? 'Volver a Sobre mí' : 'Volver a proyectos';
+const icono = ([n,f]) => `<li><img src="assets/tools/${f}" alt="">${n}</li>`, grupo = (t,l) => `<h4>${t}</h4><ul>${l.map(icono).join('')}</ul>`;
+FICHAS.estudios = { clase:'Formación y programas', titulo:'Estudios y herramientas', cuenta:'También trabajo con assets y contenido visual para GTA Roleplay / FiveM, con ajustes puntuales de scripts.', color:'#4aa3d8', padre:'sobre', html:`<div class="cv" tabindex="0" role="group" aria-label="Estudios y herramientas"><div><h3>Estudios</h3><ol>
+  <li><small>Actualmente</small><b>Animación 3D, Juegos y Entornos Interactivos</b><span>CFGS · Florida Universitaria</span></li>
+  <li><small>Grado medio</small><b>Sistemas Microinformáticos y Redes</b><span>CFGM · IES Eduardo Primo</span></li>
+  <li><small>FP básica</small><b>Informática de Oficina</b><span>FPB · IES Eduardo Primo</span></li></ol></div><div><h3>Herramientas</h3>`
+  + grupo('Desarrollo', [['Unity','unity.svg'],['C#','csharp.svg'],['Netcode for GameObjects','netcode.svg']])
+  + grupo('Creación visual', [['Blender','blender.svg'],['Photoshop','photoshop.svg'],['Substance 3D Painter','substance-painter.svg'],['DaVinci Resolve','davinci-resolve.svg'],['CapCut','capcut.png']])
+  + grupo('Por explorar', [['HTML','html5.svg'],['CSS','css3.svg'],['Lua','lua.svg'],['JavaScript','javascript.svg'],['TypeScript','typescript.svg'],['Python','python.svg'],['Rust','rust.svg'],['Unreal Engine','unrealengine.svg']]) + '</div></div>' };
 let abierta = ''; // proyecto que se ve, o el último visto
 function ficha(id){
   const f = FICHAS[id], [n,,c] = proyectos.find(p => p[1] === id) ?? [f.titulo,,f.color], rotulo = f.rotulo ?? 'Ver gameplay', titulo = f.titulo ?? n, marco = $('.marco'); abierta = id;
@@ -292,7 +306,8 @@ function ficha(id){
       : `<iframe src="${f.video}?autoplay=1&transparent=0" title="Vídeo de ${titulo}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`));
     const v = marco.lastChild, sale = () => { if (v.isConnected) { v.classList.remove('tapado'); while (marco.firstChild !== v) marco.firstChild.remove(); } };
     v.classList.add('tapado'); v.onload = v.onloadeddata = v.onerror = sale; setTimeout(sale, 8000); v.focus({ preventScroll:true }); }; // la portada se queda hasta que el reproductor está listo
-  $('.datos .enl').innerHTML = (f.codigo ? `<a href="${f.codigo}" target="_blank" rel="noopener">Código</a>` : '') + `<a href="${f.ver}" target="_blank" rel="noopener">${f.padre ? 'Ver en YouTube' : 'Ver en The Rookies'}</a><a class="atras" href="#${padre()}">${vuelta()}</a>`;
+  $('.datos .enl').innerHTML = (f.codigo ? `<a href="${f.codigo}" target="_blank" rel="noopener">Código</a>` : '') + (f.ver ? `<a href="${f.ver}" target="_blank" rel="noopener">${f.padre ? 'Ver en YouTube' : 'Ver en The Rookies'}</a>` : '') + `<a class="atras" href="#${padre()}">${vuelta()}</a>`;
+  if (f.html) { marco.innerHTML = f.html; return; }
   if (f.padre) return pon(); // el demo reel no tiene portada: se abre ya puesto
   marco.innerHTML = `<img class="fondo" src="img/${id}.webp" alt=""><img src="img/${id}.webp" alt="Portada de ${titulo}">` + (f.video ? `<button type="button" class="ver" data-c="${c}" aria-label="${rotulo} de ${titulo}"><span>▶ ${rotulo}</span></button>` : '');
   if (f.video) $('.ver').onclick = pon;
@@ -466,7 +481,7 @@ function escena(n, foco){
   $('.volver').textContent = n === 'ficha' ? vuelta() : 'Volver al menú';
   pide(null); rut.para(); elige(null); document.body.dataset.e = n; document.body.dataset.de = n === 'ficha' ? padre() : ''; if (n === 'proyectos') imagenes(); gesto.para(); dedos.olvida(); estrena = true; fija = !vivo; quiere67 = ocupado = false; callado = 0; prepara(); if (n !== 'inicio' && !fotos['1_4']) carga(1,4); raiz.style.setProperty('--gx', sitio[n]); if (centro[n]) { raiz.style.setProperty('--ox', centro[n][0]); raiz.style.setProperty('--oy', centro[n][1]); } $$('.e').forEach(e => e.classList.toggle('ya', e.id === "e-" + n)); scrollTo(0,0);
   clearTimeout(espera); aparta(null); if (vivo && enMenu() && gato.visto === false) gato.empieza(); else if (n === 'inicio' || gato.visto !== false) gato.coloca(null); puesta = ''; situa();
-  if (foco) { solo = true; (n === 'inicio' ? $('#e-inicio') : vuelve && $(`.e a[href="#ficha-${abierta}"]`) || opciones()[0]).focus({ preventScroll:true, focusVisible:false }); solo = false; }
+  if (foco) { solo = true; (n === 'inicio' ? $('#e-inicio') : vuelve && $(`.e a[href="#ficha-${abierta}"]`) || $('.cv') || opciones()[0]).focus({ preventScroll:true, focusVisible:false }); solo = false; }
   if (n === 'ficha') setTimeout(alPanel, vivo ? 780 : 0); // cuando ya está en su sitio
   if (vivo && elegido) setTimeout(() => elegido && alCentro(elegido), 780);
 }
