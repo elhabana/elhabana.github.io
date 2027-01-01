@@ -513,6 +513,12 @@ const mueve = () => { document.body.classList.toggle('vivo', vivo); $('#mov').te
 $('#mov').onclick = () => { rut.para(); vivo = !vivo; mueve(); if (!vivo) { fija = true; quiere67 = ocupado = false; gesto.para(); } prepara(); if (gato.meta && gato.meta.k !== null) gato.coloca(gato.meta.k, gato.meta.x); else if (vivo && enMenu()) gato.empieza?.(); else gato.coloca(null); situa(); }; mueve();
 ancho.addEventListener('change', () => { curiosea = false; escena(location.hash.slice(1), false, true); descarga(); });
 escena(location.hash.slice(1)); descarga();
+// Visitas: solo se suman, sin cookies ni datos de quien entra. Abrir la web una vez con #soy-yo hace que ese navegador no cuente.
+try { if (location.hash === '#soy-yo') localStorage.setItem('soy-yo', '1'); if (location.origin + '/' === web && !navigator.webdriver && !localStorage.getItem('soy-yo')) {
+  const suma = d => fetch('https://habana-visitas.habanaparner.workers.dev/v', { method:'POST', body:JSON.stringify(d), keepalive:true, mode:'no-cors' }).catch(() => {}), vistas = new Set();
+  const mira = () => { const f = location.hash.slice(7); if (location.hash.startsWith('#ficha-') && FICHAS[f] && !vistas.has(f)) { vistas.add(f); suma({ f }); } };
+  suma({ r: document.referrer ? new URL(document.referrer).hostname : '' }); mira(); addEventListener('hashchange', mira);
+} } catch { /* sin almacenamiento: no se cuenta */ }
 }
 </script>
 </body>
