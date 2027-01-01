@@ -178,7 +178,7 @@ body:not([data-e=inicio]) .cuarto{transform:scale(1.9);filter:brightness(.3) blu
  .mitad.ya{gap:16px}.e:not(#e-inicio) h2{position:absolute;left:16px;top:-142px;width:46%;height:126px;display:flex;align-items:flex-end;font-size:clamp(26px,7.6vw,32px);line-height:1.08}
  #e-proyectos.ya{grid-template-columns:minmax(0,1fr)}#e-proyectos .lado{grid-template-rows:none;grid-auto-rows:132px}
  .p{padding:0 18px;border-left:3px solid var(--c)}.p img{opacity:1}.p span{max-width:calc(100% - 184px);font-size:18px}
- .tipos{max-width:none}.tipos button{padding:18px 16px;min-height:112px}.enl{display:grid;grid-template-columns:1fr 1fr}.enl a{text-align:center;padding:14px 8px}
+ .tipos{max-width:none}.tipos button{padding:18px 16px;min-height:112px}.enl{display:grid;grid-template-columns:1fr 1fr}.enl a{display:grid;place-content:center;text-align:center;padding:14px 8px}
  .volver{display:none!important}
  /* al entrar, el foco va a la primera opción para el teclado; con el dedo no tiene que parecer elegida */
  .p.on:not(:focus-visible){border-color:#ffffff24;border-left-color:var(--c);box-shadow:none}.tipos .on:not(:focus-visible){border-color:#ffffff26;background:#121215cc}.enl .on:not(:focus-visible){background:none;color:inherit}
@@ -192,7 +192,7 @@ body:not([data-e=inicio]) .cuarto{transform:scale(1.9);filter:brightness(.3) blu
 /* Encargos: se elige el tipo y el formulario sale en la misma pantalla */
 .tipos button:last-child{grid-column:1/-1;display:flex;gap:12px;align-items:baseline;padding-block:14px;min-height:0}
 .pedido{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;max-width:620px}
-.pide .pedido{display:grid}.pide>p{display:none}.pide h2{font-size:clamp(30px,3vw,46px)}.pide.mitad{padding-bottom:50px;overflow-y:auto;scrollbar-width:none}
+.pide .pedido{display:grid}.pide>p{display:none}.pide h2{font-size:clamp(30px,3vw,46px)}.pide.mitad{align-content:safe center;padding-bottom:50px;overflow-y:auto;scrollbar-width:none}
 .pide .tipos{display:flex;flex-wrap:wrap;gap:8px}.pide .tipos button{padding:9px 16px;min-height:44px;border-radius:99px}.pide .tipos strong{font-size:16px}.pide .tipos span{display:none}
 .tipos [aria-pressed=true],.tipos [aria-pressed=true].on:not(:focus-visible){border-color:var(--c);background:color-mix(in srgb,var(--c) 30%,#121215)}
 .pedido label{display:grid;gap:6px;font-size:14px;color:#cfd1d6}.pedido .todo{grid-column:1/-1}.pedido small{color:#a4a7ad;font-size:13px}
@@ -201,14 +201,15 @@ body:not([data-e=inicio]) .cuarto{transform:scale(1.9);filter:brightness(.3) blu
 .trampa{position:absolute;left:-9999px}
 .fin{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.fin button{padding:12px 22px;border-radius:99px;background:#f0f1f3;color:#0a0a0b;font-weight:600}.fin button:disabled{opacity:.55}.fin p{flex:1 1 200px;font-size:14px;line-height:1.35}
 .fin [data-k=bien]{color:#8fe0a4}.fin [data-k=mal]{color:#ffb3a8}
-@media(max-width:820px){.pide.mitad{overflow:visible}.pedido{max-width:none}.pedido textarea{height:130px}}
+@media(max-width:820px){.pide.mitad{overflow:visible}.fin p{scroll-margin-bottom:90px}.pedido{max-width:none}.pedido textarea{height:130px}}
+@media(min-width:821px) and (max-height:660px){.pide.mitad{gap:10px;bottom:76px;padding-bottom:0}.pedido{gap:8px 14px}.pedido textarea{height:70px}}
 @media(max-width:480px){.pedido{grid-template-columns:minmax(0,1fr)}}
 /* Ficha de un proyecto: panel grande y el Gato al lado, mirándolo */
 #e-ficha{perspective:1800px;padding:0 0 46px 37%}
 .panel{display:flex;flex-direction:column;height:100%;border:1px solid #ffffff2b;border-radius:22px;overflow:hidden;background:#0b0f16f2;box-shadow:0 0 0 1px #0006,0 30px 80px -30px var(--c)}
 .marco{position:relative;flex:1;min-height:0;overflow:hidden;background:#050709;border-bottom:2px solid var(--c)}
 .marco img,.marco video,.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}.marco .fondo{object-fit:cover;filter:blur(26px) brightness(.45);transform:scale(1.15)}
-.marco .tapado{opacity:0}.espera{position:absolute;z-index:1;left:50%;bottom:22px;transform:translateX(-50%);padding:14px 24px;border-radius:99px;background:#0a0f16e6;color:#e8f1f8;font-size:16px}
+.marco :is(video,iframe,img):focus-visible{outline-offset:-4px}.marco .tapado{opacity:0}.espera{position:absolute;z-index:1;left:50%;bottom:22px;transform:translateX(-50%);padding:14px 24px;border-radius:99px;background:#0a0f16e6;color:#e8f1f8;font-size:16px}
 /* Estudios y herramientas, en el sitio del vídeo */
 .cv{position:absolute;inset:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:18px 24px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;align-content:safe center;background:radial-gradient(120% 90% at 20% 0,#12283a,#070b11 70%)}.cv:focus-visible{outline-offset:-6px}
 .cv h3{margin:0 0 10px;font-size:22px}.cv h4{margin:12px 0 6px;font-size:14px;font-weight:600;color:#9fc3da}.cv h3+h4{margin-top:0}.cv ol,.cv ul{margin:0;padding:0;list-style:none}
@@ -223,6 +224,15 @@ body:not([data-e=inicio]) .cuarto{transform:scale(1.9);filter:brightness(.3) blu
 @media(max-width:820px){#e-ficha .panel{height:auto;overflow:visible}.marco{flex:none;aspect-ratio:4/3;border-radius:21px 21px 0 0}.datos{grid-template-columns:minmax(0,1fr);gap:10px}.datos .enl{grid-area:auto;max-width:none;margin-top:6px}.datos .atras{display:block;grid-column:1/-1}[data-de=proyectos] .barra [href="#proyectos"],[data-de=sobre] .barra [href="#sobre"]{background:#e8f1f8;color:#0a0f16}}
 /* Tablet en horizontal o ventana estrecha: la habitación se recorta por los lados, pero el mensaje y los paneles caben enteros */
 @media(min-width:821px) and (max-aspect-ratio:8/5){#e-inicio{--w:111vw;--sx:-5.5vw}}
+/* en pantallas anchas y bajas la tarjeta y los paneles no suben hasta la cabecera */
+@media(min-width:821px) and (min-height:580px) and (max-aspect-ratio:5/2){.saludo{top:max(88px,calc(var(--sy) + var(--h)*140/1080))}.obj{top:max(68px,calc(var(--sy) + var(--u)*175))}}
+/* ventanas bajas: la habitación baja y la tarjeta se compacta, para no meterse en la cabecera */
+@media(min-width:821px) and (max-height:579px),(min-width:821px) and (max-height:660px) and (min-aspect-ratio:5/2){
+ :root{--sy:min((100svh - var(--h))*.2,100svh - var(--h)*.85)}
+ .saludo{left:16px;top:68px;width:min(260px,var(--w)/3 - 24px)}
+ .saludo .noti{gap:10px;padding:10px 12px}.saludo .noti h1{font-size:20px}.saludo .noti p{font-size:14px}
+ .obj{top:68px;height:min(var(--u)*640,100svh - 92px)}.pie small{white-space:normal}
+}
 </style>
 </head>
 <body data-e="inicio">
@@ -253,7 +263,7 @@ body:not([data-e=inicio]) .cuarto{transform:scale(1.9);filter:brightness(.3) blu
     </form></section>
   <section class="e mitad iz" id="e-sobre"><h2>Código, juego y carácter.</h2><div class="yo"><img src="img/habana.webp" alt="Cristian Rivero Llácer"><p>Cristian Rivero Llácer, «Habana». Valencia, España.</p></div>
     <p>Soy desarrollador de videojuegos. Me gusta convertir una mecánica en una experiencia que apetece repetir.</p>
-    <div class="enl"><a href="#ficha-demo-reel">Demo reel</a><a href="#ficha-estudios">Estudios y herramientas</a><a href="mailto:habanaparner@gmail.com">Email</a><a href="https://discord.gg/9k8ZbG4w9F">Discord</a><a href="https://github.com/elhabana">GitHub</a><a href="https://www.linkedin.com/in/cristianhabana/">LinkedIn</a><a href="https://www.therookies.co/u/elhabana">The Rookies</a></div>
+    <div class="enl"><a href="#ficha-demo-reel">Demo reel</a><a href="#ficha-estudios">Estudios y herramientas</a><a href="mailto:habanaparner@gmail.com">Email</a><a href="https://discord.gg/9k8ZbG4w9F" target="_blank" rel="noopener">Discord</a><a href="https://github.com/elhabana" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/cristianhabana/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.therookies.co/u/elhabana" target="_blank" rel="noopener">The Rookies</a></div>
     <p class="ia">Modelo 3D generado con IA de Tencent y modificado después con IA.</p></section>
   <button type="button" class="volver">Volver al menú</button>
   <nav class="barra" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#encargo">Encargos</a><a href="#sobre">Sobre mí</a></nav>
@@ -314,7 +324,7 @@ function ficha(id){
 }
 // El mismo envío que la web publicada. Fuera de ella (esta maqueta) no se manda nada.
 const pedido = $('.pedido'), estado = $('.fin p'), PEDIDOS = 'https://studioos-usuarios.habanaparner.workers.dev/pedidos'; let tipo = '';
-const dice = (k,s) => { estado.dataset.k = k; estado.textContent = s; };
+const dice = (k,s) => { estado.dataset.k = k; estado.textContent = s; if (k) estado.scrollIntoView({ block:'nearest' }); }; // solo al responder: en el móvil lo tapaba la barra de abajo
 const pide = b => { tipo = b?.dataset.v ?? ''; $('#e-encargo').classList.toggle('pide', !!b); $$('.tipos button').forEach(o => o.setAttribute('aria-pressed', o === b)); if (b) { pedido.style.setProperty('--c', b.dataset.c); dice('', 'Solo uso estos datos para responderte.'); } };
 $$('.tipos button').forEach(b => b.onclick = () => { const nuevo = !tipo; pide(b); if (nuevo) pedido.elements.nombre.focus({ preventScroll:true }); });
 pedido.elements.descripcion.oninput = e => { e.target.setCustomValidity(''); $('#cuenta').textContent = `${e.target.value.length} / 2000`; };
@@ -469,17 +479,17 @@ function elige(b){
   else if (!b && G.estados.movil && enMenu()) { if (vivo) espera = setTimeout(ve, 700, null); else ve(null); } // sin nada elegido, vuelve a su sitio
   raiz.style.setProperty('--luz', b?.dataset.c ?? '#8d9097'); if (b) alCentro(b);
 }
-const opciones = () => $$('.e.ya :is(button,a)');
+const opciones = () => $$('.e.ya :is(button,a)').filter(e => e.getClientRects().length); // sin las ocultas: no cogen foco
 const dedos = conecta67({ seccion:$('#e-proyectos'), puede:() => vivo && !fija && suyo() === 'proy' && tiene('proy') && tiene('seis'), movil:() => !ancho.matches, lanza:() => { if (gesto.quieto) quiere67 = true; else gesto.seis(); } });
 let solo = false; // el foco lo pone la página, no el visitante
 const viejos = new Map([['sobre-mi','sobre'], ['contacto','encargo'], ['reel','ficha-demo-reel'], ['un-credibles','proyectos']]); // enlaces de la web anterior
-function escena(n, foco){
+function escena(n, foco, giro){ // giro: solo ha cambiado el ancho; se respetan el vídeo y el formulario
   n = viejos.get(n) ?? n;
   const id = n.startsWith('ficha-') ? n.slice(6) : '', vuelve = document.body.dataset.e === 'ficha' && n === padre();
   if (id) n = FICHAS[id] ? 'ficha' : 'proyectos'; else if (n === 'ficha' || !sitio[n]) n = 'inicio';
-  if (n === 'ficha') { ficha(id); [4,5,6,7,8].forEach(c => fotos['1_'+c] ?? carga(1,c)); if (!ancho.matches) [2,3,4].forEach(c => fotos['2_'+c] ?? carga(2,c)); } else $('.marco').replaceChildren(); // al salir se calla el vídeo
+  if (n === 'ficha') { if (!giro) ficha(id); [4,5,6,7,8].forEach(c => fotos['1_'+c] ?? carga(1,c)); if (!ancho.matches) [2,3,4].forEach(c => fotos['2_'+c] ?? carga(2,c)); } else $('.marco').replaceChildren(); // al salir se calla el vídeo
   $('.volver').textContent = n === 'ficha' ? vuelta() : 'Volver al menú';
-  pide(null); rut.para(); elige(null); document.body.dataset.e = n; document.body.dataset.de = n === 'ficha' ? padre() : ''; if (n === 'proyectos') imagenes(); gesto.para(); dedos.olvida(); estrena = true; fija = !vivo; quiere67 = ocupado = false; callado = 0; prepara(); if (n !== 'inicio' && !fotos['1_4']) carga(1,4); raiz.style.setProperty('--gx', sitio[n]); if (centro[n]) { raiz.style.setProperty('--ox', centro[n][0]); raiz.style.setProperty('--oy', centro[n][1]); } $$('.e').forEach(e => e.classList.toggle('ya', e.id === "e-" + n)); scrollTo(0,0);
+  if (!giro) pide(null); rut.para(); elige(null); document.body.dataset.e = n; document.body.dataset.de = n === 'ficha' ? padre() : ''; if (n === 'proyectos') imagenes(); gesto.para(); dedos.olvida(); estrena = true; fija = !vivo; quiere67 = ocupado = false; callado = 0; prepara(); if (n !== 'inicio' && !fotos['1_4']) carga(1,4); raiz.style.setProperty('--gx', sitio[n]); if (centro[n]) { raiz.style.setProperty('--ox', centro[n][0]); raiz.style.setProperty('--oy', centro[n][1]); } $$('.e').forEach(e => e.classList.toggle('ya', e.id === "e-" + n)); scrollTo(0,0);
   clearTimeout(espera); aparta(null); if (vivo && enMenu() && gato.visto === false) gato.empieza(); else if (n === 'inicio' || gato.visto !== false) gato.coloca(null); puesta = ''; situa();
   if (foco) { solo = true; (n === 'inicio' ? $('#e-inicio') : vuelve && $(`.e a[href="#ficha-${abierta}"]`) || $('.cv') || opciones()[0]).focus({ preventScroll:true, focusVisible:false }); solo = false; }
   if (n === 'ficha') setTimeout(alPanel, vivo ? 780 : 0); // cuando ya está en su sitio
@@ -491,9 +501,9 @@ $('.volver').onclick = atras;
 addEventListener('hashchange', () => escena(location.hash.slice(1), true));
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (!tipo) return atras(); const b = $(`.tipos [data-v="${tipo}"]`); pide(null); return b.focus(); } // primero cierra el formulario; lo escrito se queda
-  if (e.target.closest?.('input,textarea')) return; // las flechas mueven el cursor
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.('input,textarea,video,.cv')) return; // atajos del navegador, cursor, vídeo y desplazamiento
   const d = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key]; if (!d) return;
-  const o = opciones(), k = o.indexOf(elegido); e.preventDefault(); o[(Math.max(k, d < 0 ? 0 : -1) + d + o.length) % o.length].focus();
+  const o = opciones(), k = o.indexOf(elegido); if (!o.length) return; e.preventDefault(); o[(Math.max(k, d < 0 ? 0 : -1) + d + o.length) % o.length].focus();
 });
 document.addEventListener('focusin', e => { const b = e.target.closest('.e.ya :is(button,a)'); if (b) { elige(b); senala = !solo; } });
 addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const b = e.target.closest?.('.e.ya :is(button,a)'); if (b) { elige(b); senala = true; } else { if (elegido) soltar(); else { if (!rut.activa) rut.distrae(); if (!rut.activa && gato.atiende?.()) resto = 0; mira(e.clientX,e.clientY); } } });
@@ -501,7 +511,7 @@ document.addEventListener('pointerleave', soltar);
 document.addEventListener('focusout', e => { if (!e.relatedTarget) soltar(); });
 const mueve = () => { document.body.classList.toggle('vivo', vivo); $('#mov').textContent = vivo ? 'Quitar movimiento' : 'Activar movimiento'; };
 $('#mov').onclick = () => { rut.para(); vivo = !vivo; mueve(); if (!vivo) { fija = true; quiere67 = ocupado = false; gesto.para(); } prepara(); if (gato.meta && gato.meta.k !== null) gato.coloca(gato.meta.k, gato.meta.x); else if (vivo && enMenu()) gato.empieza?.(); else gato.coloca(null); situa(); }; mueve();
-ancho.addEventListener('change', () => { curiosea = false; escena(location.hash.slice(1)); descarga(); });
+ancho.addEventListener('change', () => { curiosea = false; escena(location.hash.slice(1), false, true); descarga(); });
 escena(location.hash.slice(1)); descarga();
 }
 </script>
